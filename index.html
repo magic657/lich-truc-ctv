@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đăng ký lịch trực CTV &amp; TV</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
       --bg: #f4f6fb;
@@ -88,6 +89,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     .brand-title {
@@ -1513,9 +1538,12 @@
   <!-- Header -->
   <header class="app-header">
     <div class="header-inner">
-      <div>
-        <h1 class="brand-title">Đăng ký lịch trực CTV &amp; TV</h1>
-        <p class="brand-sub" id="serverTimeLabel">Thứ 2 – Thứ 6 · Sáng 08:00–11:00 · Chiều 14:00–17:00</p>
+      <div class="brand-wrap">
+        <img src="logo.png" alt="Logo VA" class="brand-logo" width="44" height="44">
+        <div class="brand-text">
+          <h1 class="brand-title">Đăng ký lịch trực CTV &amp; TV</h1>
+          <p class="brand-sub" id="serverTimeLabel">Thứ 2 – Thứ 6 · Sáng 08:00–11:00 · Chiều 14:00–17:00</p>
+        </div>
       </div>
       <div class="header-actions">
         <span id="headerLockBadge" class="header-chip hidden">🔒 Tuần đã khóa</span>
