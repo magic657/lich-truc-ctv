@@ -668,6 +668,46 @@
       border-color: var(--danger-border);
     }
 
+    .badge-super {
+      background: #ede9fe;
+      color: #5b21b6;
+      border-color: #c4b5fd;
+    }
+
+    .badge-admin {
+      background: var(--ctv-bg);
+      color: var(--ctv-text);
+      border-color: var(--ctv-border);
+    }
+
+    .badge-active {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .admin-identity-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-identity-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+
     /* Schedule Views */
     .schedule-mobile {
       display: flex;
@@ -1685,9 +1725,9 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="regSoDienThoai">Số điện thoại (không bắt buộc)</label>
-            <input type="tel" id="regSoDienThoai" inputmode="tel" maxlength="20" placeholder="Không bắt buộc (ví dụ: 0912345678)" autocomplete="tel">
-            <div class="form-hint">🔒 Không bắt buộc nhập. Nếu bạn điền, SĐT sẽ được bảo mật (không hiện công khai) và dùng để bảo vệ khi hủy ca.</div>
+            <label class="form-label" for="regSoDienThoai">Số điện thoại <span class="req">*</span></label>
+            <input type="tel" id="regSoDienThoai" inputmode="tel" maxlength="20" placeholder="Ví dụ: 0912345678" autocomplete="tel" required>
+            <div class="form-hint">🔒 Số điện thoại là bắt buộc, được bảo mật (không hiện công khai trên lịch) và dùng để tìm kiếm / xác nhận khi hủy ca.</div>
           </div>
 
           <div class="form-group">
@@ -1715,24 +1755,31 @@
     <!-- ============================================================ -->
     <section id="tab-cancel" class="view-section">
       <div class="card">
-        <h2 class="card-title">Hủy ca trực đã đăng ký</h2>
-        <p class="card-desc">Nhập đúng <strong>Họ tên</strong> (và <strong>Số điện thoại</strong> nếu lúc đăng ký bạn có điền) trong tuần <strong id="cancelWeekLabel"></strong>. Không thể hủy ca đã qua hoặc tuần đã khóa.</p>
+        <h2 class="card-title">Tìm &amp; hủy ca trực bằng Số điện thoại</h2>
+        <p class="card-desc">Nhập <strong>Số điện thoại</strong> đã đăng ký để tìm kiếm các ca trực của bạn trong tuần <strong id="cancelWeekLabel"></strong> (hoặc tất cả các tuần). Không thể hủy ca đã qua hoặc tuần đã khóa.</p>
 
         <div id="cancelInlineAlert"></div>
 
         <form id="findCancelForm" novalidate>
+          <div class="form-group">
+            <span class="form-label">Phạm vi tìm kiếm</span>
+            <div class="segmented" style="grid-template-columns:1fr 1fr; max-width:340px;" role="group" aria-label="Phạm vi tìm kiếm hủy ca">
+              <button type="button" class="seg-btn active" data-cancel-scope="WEEK">Tuần đang chọn</button>
+              <button type="button" class="seg-btn" data-cancel-scope="ALL">Tất cả tuần</button>
+            </div>
+          </div>
           <div class="grid-2">
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="cancelHoTen">Họ và tên <span class="req">*</span></label>
-              <input type="text" id="cancelHoTen" maxlength="100" placeholder="Nhập đúng họ tên đã đăng ký" required>
+              <label class="form-label" for="cancelSoDienThoai">Số điện thoại đã đăng ký <span class="req">*</span></label>
+              <input type="tel" id="cancelSoDienThoai" inputmode="tel" maxlength="20" placeholder="Ví dụ: 0912345678" autocomplete="tel" required>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="cancelSoDienThoai">Số điện thoại (không bắt buộc)</label>
-              <input type="tel" id="cancelSoDienThoai" inputmode="tel" maxlength="20" placeholder="Để trống nếu lúc đăng ký không nhập">
+              <label class="form-label" for="cancelHoTen">Họ và tên (tùy chọn — lọc thêm)</label>
+              <input type="text" id="cancelHoTen" maxlength="100" placeholder="Có thể để trống để tìm theo SĐT">
             </div>
           </div>
           <div style="margin-top:14px;">
-            <button type="submit" id="btnFindCancel" class="btn btn-primary btn-block">Tìm ca đã đăng ký</button>
+            <button type="submit" id="btnFindCancel" class="btn btn-primary btn-block">🔍 Tìm ca trực theo Số điện thoại</button>
           </div>
         </form>
 
@@ -1747,11 +1794,16 @@
       <!-- Admin Login View -->
       <div id="adminLoginCard" class="card" style="max-width:440px; margin: 0 auto;">
         <h2 class="card-title">Đăng nhập quản trị</h2>
-        <p class="card-desc">Mật khẩu được kiểm tra trực tiếp trên máy chủ Google Apps Script.</p>
+        <p class="card-desc">Hỗ trợ nhiều tài khoản quản trị cùng làm việc. Tài khoản mặc định ban đầu là <strong>admin</strong>.</p>
         <div id="adminLoginAlert"></div>
         <form id="adminLoginForm" novalidate>
           <div class="form-group">
-            <label class="form-label" for="adminPasswordInput">Mật khẩu quản trị <span class="req">*</span></label>
+            <label class="form-label" for="adminUsernameInput">Tên đăng nhập <span class="req">*</span></label>
+            <input type="text" id="adminUsernameInput" maxlength="32" placeholder="Ví dụ: admin hoặc tài khoản được cấp" autocomplete="username" required>
+            <div class="form-hint">Mặc định ban đầu: <strong>admin</strong> (Quản trị chính). Các quản trị viên khác nhập tên đăng nhập do Quản trị chính cấp.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPasswordInput">Mật khẩu <span class="req">*</span></label>
             <input type="password" id="adminPasswordInput" placeholder="Nhập mật khẩu quản trị" autocomplete="current-password" required>
           </div>
           <button type="submit" id="btnAdminLogin" class="btn btn-primary btn-block">Đăng nhập</button>
@@ -1760,9 +1812,18 @@
 
       <!-- Admin Dashboard View -->
       <div id="adminPanel" class="hidden">
+        <div id="adminIdentityBar" class="admin-identity-bar">
+          <div class="admin-identity-info">
+            <span>👤 <strong id="adminIdentityName">Quản trị</strong> <span id="adminIdentityUser" class="mono" style="color:var(--text-secondary);"></span></span>
+            <span id="adminIdentityRole" class="badge badge-admin">Quản trị viên</span>
+          </div>
+          <button type="button" id="btnQuickAdminLogout" class="btn btn-secondary btn-xs">Đăng xuất</button>
+        </div>
+
         <div class="admin-subtabs" role="tablist">
           <button type="button" class="subtab-btn active" data-admin-subtab="regs">📋 Quản lý đăng ký tuần</button>
           <button type="button" class="subtab-btn" data-admin-subtab="members">👥 Nhập CTV và TV</button>
+          <button type="button" class="subtab-btn" data-admin-subtab="accounts">🛡️ Tài khoản quản trị</button>
           <button type="button" class="subtab-btn" data-admin-subtab="settings">🔐 Cài đặt &amp; Đăng xuất</button>
         </div>
 
@@ -1804,8 +1865,8 @@
                   <input type="text" id="memHoTen" maxlength="100" placeholder="Ví dụ: Trần Thị Bình" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="memSoDienThoai">Số điện thoại (không bắt buộc)</label>
-                  <input type="tel" id="memSoDienThoai" inputmode="tel" maxlength="20" placeholder="Không bắt buộc (ví dụ: 0987654321)">
+                  <label class="form-label" for="memSoDienThoai">Số điện thoại <span class="req">*</span></label>
+                  <input type="tel" id="memSoDienThoai" inputmode="tel" maxlength="20" placeholder="Ví dụ: 0987654321" required>
                 </div>
                 <div class="form-group">
                   <span class="form-label">Đối tượng <span class="req">*</span></span>
@@ -1833,11 +1894,11 @@
             <!-- Bulk Paste Members -->
             <div class="card">
               <h3 class="card-title">Dán danh sách nhiều dòng</h3>
-              <p class="card-desc">Mỗi dòng theo định dạng: <strong>Họ tên, SĐT (không bắt buộc), Đối tượng</strong> hoặc <strong>Họ tên, Đối tượng</strong> (ngăn cách bằng dấu phẩy, chấm phẩy hoặc copy từ Excel/Sheets). Hệ thống sẽ báo rõ dòng sai hoặc trùng.</p>
+              <p class="card-desc">Mỗi dòng bắt buộc đủ 3 cột: <strong>Họ tên, Số điện thoại, Đối tượng</strong> (ngăn cách bằng dấu phẩy, chấm phẩy hoặc copy từ Excel/Sheets). Hệ thống sẽ báo rõ dòng sai định dạng hoặc trùng SĐT.</p>
               <form id="adminBulkImportForm" novalidate>
                 <div class="form-group">
                   <label class="form-label" for="bulkMembersText">Danh sách CTV &amp; TV</label>
-                  <textarea id="bulkMembersText" rows="6" placeholder="Nguyễn Văn An, 0912345678, CTV&#10;Trần Thị Bình, , TV&#10;Lê Minh Châu, CTV"></textarea>
+                  <textarea id="bulkMembersText" rows="6" placeholder="Nguyễn Văn An, 0912345678, CTV&#10;Trần Thị Bình, 0987654321, TV&#10;Lê Minh Châu, 0355112233, CTV"></textarea>
                 </div>
                 <button type="submit" id="btnBulkImport" class="btn btn-primary btn-block">Nhập danh sách</button>
               </form>
@@ -1865,31 +1926,85 @@
           </div>
         </div>
 
-        <!-- Admin Subtab 3: Settings -->
+        <!-- Admin Subtab 3: Multi-Account Admin Management -->
+        <div id="admin-sub-accounts" class="admin-sub-panel hidden">
+          <div id="adminAccountsReadOnlyNotice" class="alert alert-info hidden" role="status">
+            <span>ℹ️</span>
+            <div>Bạn đang đăng nhập với quyền <strong>Quản trị viên</strong> (có toàn quyền quản lý lịch trực, khóa tuần, danh sách CTV/TV và xuất CSV). Chỉ <strong>Quản trị chính</strong> mới có quyền thêm, sửa, khóa hoặc xóa tài khoản quản trị khác.</div>
+          </div>
+
+          <div id="adminCreateAccountCard" class="card hidden">
+            <h3 class="card-title">Thêm tài khoản cùng quản trị</h3>
+            <p class="card-desc">Cấp tài khoản riêng cho từng cộng tác viên quản lý để nhiều người cùng đăng nhập và quản trị song song mà không cần dùng chung mật khẩu.</p>
+            <div id="createAdminAlert"></div>
+            <form id="adminCreateAccountForm" novalidate>
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="newAdminUsername">Tên đăng nhập <span class="req">*</span></label>
+                  <input type="text" id="newAdminUsername" maxlength="32" placeholder="Ví dụ: lan_anh, minh.tuan" autocomplete="off" required>
+                  <div class="form-hint">3–32 ký tự: chữ thường không dấu, số, dấu chấm (.), gạch dưới (_), gạch ngang (-).</div>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="newAdminHoTen">Họ và tên hiển thị <span class="req">*</span></label>
+                  <input type="text" id="newAdminHoTen" maxlength="100" placeholder="Ví dụ: Nguyễn Lan Anh" required>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:14px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="newAdminPassword">Mật khẩu ban đầu <span class="req">*</span></label>
+                  <input type="password" id="newAdminPassword" minlength="6" maxlength="128" placeholder="Ít nhất 6 ký tự" autocomplete="new-password" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="newAdminRole">Vai trò <span class="req">*</span></label>
+                  <select id="newAdminRole" required>
+                    <option value="ADMIN">Quản trị viên (quản lý lịch, khóa tuần, CTV/TV, CSV)</option>
+                    <option value="SUPER_ADMIN">Quản trị chính (toàn quyền + quản lý tài khoản quản trị)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top:14px;">
+                <button type="submit" id="btnCreateAdminAccount" class="btn btn-primary btn-block">+ Tạo tài khoản quản trị</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="admin-toolbar">
+              <div>
+                <h3 class="card-title" style="margin:0;">Danh sách tài khoản quản trị</h3>
+                <div class="form-hint" id="adminAccountsSummary" style="margin-top:2px;"></div>
+              </div>
+              <button type="button" id="btnRefreshAdminAccounts" class="btn btn-secondary btn-sm">↻ Tải lại</button>
+            </div>
+            <div id="adminAccountsContainer"></div>
+          </div>
+        </div>
+
+        <!-- Admin Subtab 4: Settings -->
         <div id="admin-sub-settings" class="admin-sub-panel hidden">
           <div class="grid-2">
             <div class="card">
-              <h3 class="card-title">Đổi mật khẩu quản trị</h3>
-              <p class="card-desc">Mật khẩu mới sẽ được mã hóa (SHA-256 + salt) lưu an toàn trên máy chủ.</p>
+              <h3 class="card-title">Đổi mật khẩu tài khoản của bạn</h3>
+              <p class="card-desc" id="settingsAccountInfo">Chỉ đổi mật khẩu của tài khoản đang đăng nhập (mã hóa SHA-256 + salt), không ảnh hưởng tới các quản trị viên khác.</p>
               <form id="adminChangePwdForm" novalidate>
                 <div class="form-group">
                   <label class="form-label" for="pwdCurrent">Mật khẩu hiện tại <span class="req">*</span></label>
-                  <input type="password" id="pwdCurrent" required>
+                  <input type="password" id="pwdCurrent" autocomplete="current-password" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="pwdNew">Mật khẩu mới (ít nhất 6 ký tự) <span class="req">*</span></label>
-                  <input type="password" id="pwdNew" minlength="6" required>
+                  <input type="password" id="pwdNew" minlength="6" autocomplete="new-password" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="pwdConfirm">Nhập lại mật khẩu mới <span class="req">*</span></label>
-                  <input type="password" id="pwdConfirm" minlength="6" required>
+                  <input type="password" id="pwdConfirm" minlength="6" autocomplete="new-password" required>
                 </div>
                 <button type="submit" id="btnChangePwd" class="btn btn-primary btn-block">Cập nhật mật khẩu</button>
               </form>
             </div>
             <div class="card">
               <h3 class="card-title">Phiên làm việc quản trị</h3>
-              <p class="card-desc">Khi hoàn tất thao tác trên thiết bị dùng chung, hãy đăng xuất để đảm bảo an toàn.</p>
+              <p class="card-desc">Đăng xuất chỉ kết thúc phiên của bạn trên thiết bị này, không ảnh hưởng tới các tài khoản quản trị khác đang làm việc.</p>
               <button type="button" id="btnAdminLogout" class="btn btn-danger btn-block">Đăng xuất quản trị</button>
             </div>
           </div>
@@ -1939,8 +2054,8 @@
         <input type="hidden" id="qcRegId">
         <input type="hidden" id="qcHoTen">
         <div class="form-group">
-          <label class="form-label" for="qcPhoneInput">Số điện thoại (không bắt buộc nếu lúc đăng ký không nhập)</label>
-          <input type="tel" id="qcPhoneInput" inputmode="tel" maxlength="20" placeholder="Nhập SĐT nếu lúc đăng ký có điền">
+          <label class="form-label" for="qcPhoneInput">Số điện thoại đã đăng ký <span class="req">*</span></label>
+          <input type="tel" id="qcPhoneInput" inputmode="tel" maxlength="20" placeholder="Nhập đúng SĐT đã đăng ký (vd: 0912345678)" required>
         </div>
         <div id="qcAlert"></div>
         <div class="modal-footer">
@@ -1969,8 +2084,8 @@
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label" for="editRegSoDienThoai">Số điện thoại (không bắt buộc)</label>
-          <input type="tel" id="editRegSoDienThoai" inputmode="tel" maxlength="20" placeholder="Có thể để trống">
+          <label class="form-label" for="editRegSoDienThoai">Số điện thoại <span class="req">*</span></label>
+          <input type="tel" id="editRegSoDienThoai" inputmode="tel" maxlength="20" placeholder="Ví dụ: 0912345678" required>
         </div>
         <div class="grid-2" style="margin-bottom:14px;">
           <div class="form-group" style="margin-bottom:0;">
@@ -2009,8 +2124,8 @@
           <input type="text" id="editMemHoTen" maxlength="100" required>
         </div>
         <div class="form-group">
-          <label class="form-label" for="editMemSoDienThoai">Số điện thoại (không bắt buộc)</label>
-          <input type="tel" id="editMemSoDienThoai" inputmode="tel" maxlength="20" placeholder="Có thể để trống">
+          <label class="form-label" for="editMemSoDienThoai">Số điện thoại <span class="req">*</span></label>
+          <input type="tel" id="editMemSoDienThoai" inputmode="tel" maxlength="20" placeholder="Ví dụ: 0987654321" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="editMemDoiTuong">Đối tượng <span class="req">*</span></label>
@@ -2023,6 +2138,49 @@
         <div class="modal-footer">
           <button type="button" id="btnEditMemClose" class="btn btn-secondary btn-sm">Hủy</button>
           <button type="submit" id="btnEditMemSave" class="btn btn-primary btn-sm">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Edit Account Modal -->
+  <div id="editAdminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editAdminTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="editAdminTitle">Chỉnh sửa tài khoản quản trị</h3>
+      <form id="editAdminForm" novalidate>
+        <input type="hidden" id="editAccId">
+        <div class="form-group">
+          <label class="form-label">Tên đăng nhập</label>
+          <div id="editAccUsernameText" class="mono" style="padding:8px 12px;background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:700;">—</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editAccHoTen">Họ và tên hiển thị <span class="req">*</span></label>
+          <input type="text" id="editAccHoTen" maxlength="100" required>
+        </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="editAccRole">Vai trò <span class="req">*</span></label>
+            <select id="editAccRole" required>
+              <option value="ADMIN">Quản trị viên</option>
+              <option value="SUPER_ADMIN">Quản trị chính</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="editAccStatus">Trạng thái <span class="req">*</span></label>
+            <select id="editAccStatus" required>
+              <option value="ACTIVE">Đang hoạt động</option>
+              <option value="LOCKED">Đã khóa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editAccNewPassword">Đặt lại mật khẩu mới (để trống nếu giữ nguyên)</label>
+          <input type="password" id="editAccNewPassword" minlength="6" maxlength="128" placeholder="Nhập mật khẩu mới (ít nhất 6 ký tự)" autocomplete="new-password">
+        </div>
+        <div id="editAccAlert"></div>
+        <div class="modal-footer">
+          <button type="button" id="btnEditAccClose" class="btn btn-secondary btn-sm">Hủy</button>
+          <button type="submit" id="btnEditAccSave" class="btn btn-primary btn-sm">Lưu thay đổi</button>
         </div>
       </form>
     </div>
@@ -2041,7 +2199,8 @@
         getWeekSchedule: true,
         findMyRegistrations: true,
         adminGetDashboard: true,
-        adminExportWeekCsv: true
+        adminExportWeekCsv: true,
+        adminListAccounts: true
       };
 
       var state = {
@@ -2052,11 +2211,14 @@
         roleFilter: 'ALL',
         searchQuery: '',
         selectedShifts: {}, // { 'YYYY-MM-DD|SANG': true }
+        cancelSearchScope: 'WEEK', // 'WEEK' | 'ALL'
         cancelLookupItems: [],
-        cancelLookupMeta: { hoTen: '', soDienThoai: '' },
+        cancelLookupMeta: { hoTen: '', soDienThoai: '', allWeeks: false },
         adminToken: '',
+        currentAdmin: null,
         adminWeekData: null,
         adminMembers: [],
+        adminAccounts: [],
         adminRegSearch: '',
         adminMemberFilter: 'ALL',
         adminMemberSearch: '',
@@ -2674,8 +2836,13 @@
           setInlineAlert('regInlineAlert', 'Vui lòng tích chọn đối tượng: CTV (Cộng tác viên) hoặc TV (Thành viên).');
           return;
         }
-        if (soDienThoai && !/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) {
-          setInlineAlert('regInlineAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0; hoặc để trống).');
+        if (!soDienThoai) {
+          setInlineAlert('regInlineAlert', 'Vui lòng nhập Số điện thoại (bắt buộc).');
+          $('regSoDienThoai').focus();
+          return;
+        }
+        if (!/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) {
+          setInlineAlert('regInlineAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0).');
           $('regSoDienThoai').focus();
           return;
         }
@@ -2735,17 +2902,23 @@
         setInlineAlert('cancelInlineAlert', '');
         $('cancelResultsWrap').innerHTML = '';
 
-        var hoTen = $('cancelHoTen').value.trim();
         var soDienThoai = normalizePhoneInput($('cancelSoDienThoai').value);
+        var hoTen = $('cancelHoTen').value.trim();
+        var allWeeks = state.cancelSearchScope === 'ALL';
 
-        if (hoTen.length < 2) {
-          setInlineAlert('cancelInlineAlert', 'Vui lòng nhập Họ tên đã đăng ký.');
-          $('cancelHoTen').focus();
+        if (!soDienThoai) {
+          setInlineAlert('cancelInlineAlert', 'Vui lòng nhập Số điện thoại đã đăng ký để tìm ca trực.');
+          $('cancelSoDienThoai').focus();
           return;
         }
-        if (soDienThoai && !/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) {
-          setInlineAlert('cancelInlineAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0; hoặc để trống).');
+        if (!/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) {
+          setInlineAlert('cancelInlineAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0).');
           $('cancelSoDienThoai').focus();
+          return;
+        }
+        if (hoTen && hoTen.length < 2) {
+          setInlineAlert('cancelInlineAlert', 'Nếu nhập Họ tên để lọc thêm, vui lòng nhập tối thiểu 2 ký tự (hoặc để trống).');
+          $('cancelHoTen').focus();
           return;
         }
 
@@ -2755,7 +2928,8 @@
         callServer('findMyRegistrations', {
           weekKey: state.weekKey,
           hoTen: hoTen,
-          soDienThoai: soDienThoai
+          soDienThoai: soDienThoai,
+          allWeeks: allWeeks
         })
           .then(function (res) {
             setButtonLoading(btn, false);
@@ -2765,7 +2939,7 @@
               return;
             }
             state.cancelLookupItems = res.items || [];
-            state.cancelLookupMeta = { hoTen: hoTen, soDienThoai: soDienThoai };
+            state.cancelLookupMeta = { hoTen: hoTen, soDienThoai: soDienThoai, allWeeks: allWeeks };
             renderCancelLookupResults();
           })
           .catch(function (err) {
@@ -2777,7 +2951,7 @@
       function renderCancelLookupResults() {
         var wrap = $('cancelResultsWrap');
         if (!state.cancelLookupItems.length) {
-          wrap.innerHTML = '<div class="empty-state">Không còn ca trực nào trong tuần này.</div>';
+          wrap.innerHTML = '<div class="empty-state">Không còn ca trực nào phù hợp.</div>';
           return;
         }
         var html = '';
@@ -2786,6 +2960,9 @@
           var roleBadge = item.doiTuong === 'CTV'
             ? '<span class="badge badge-ctv">CTV</span>'
             : '<span class="badge badge-tv">TV</span>';
+          var weekBadge = (state.cancelLookupMeta.allWeeks || (item.weekKey && item.weekKey !== state.weekKey)) && item.weekRangeLabel
+            ? '<span class="badge" style="background:#f1f5f9;color:var(--text-secondary);border-color:var(--border);">Tuần ' + escapeHtml(item.weekRangeLabel) + '</span>'
+            : '';
           var statusHtml = '';
           if (item.canCancel) {
             statusHtml = '<button type="button" class="btn btn-danger-outline btn-sm" data-cancel-reg-id="' + escapeHtml(item.id) + '">Hủy ca này</button>';
@@ -2798,7 +2975,7 @@
           html += '<div class="result-item">';
           html += '<div>';
           html += '<div style="font-weight:700;">' + escapeHtml(item.dayLabel) + ' (' + escapeHtml(item.ddMm) + ') — ' + escapeHtml(item.shiftLabel) + ' <span class="shift-time">' + escapeHtml(item.timeRange) + '</span></div>';
-          html += '<div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + roleBadge + '<span>' + escapeHtml(item.hoTen) + '</span></div>';
+          html += '<div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + roleBadge + '<span>' + escapeHtml(item.hoTen) + '</span>' + weekBadge + '</div>';
           if (item.ghiChu) {
             html += '<div class="person-note">📝 ' + escapeHtml(item.ghiChu) + '</div>';
           }
@@ -2831,7 +3008,8 @@
             callServer('cancelRegistration', {
               registrationId: item.id,
               hoTen: state.cancelLookupMeta.hoTen,
-              soDienThoai: state.cancelLookupMeta.soDienThoai
+              soDienThoai: state.cancelLookupMeta.soDienThoai,
+              activeWeekKey: state.weekKey
             })
               .then(function (res) {
                 closeConfirmModal();
@@ -2881,8 +3059,14 @@
         var hoTen = $('qcHoTen').value;
         var phone = normalizePhoneInput($('qcPhoneInput').value);
 
-        if (phone && !/^0[1-9][0-9]{8,9}$/.test(phone)) {
-          setInlineAlert('qcAlert', 'Số điện thoại không hợp lệ (10–11 chữ số Việt Nam, bắt đầu bằng 0; hoặc để trống).');
+        if (!phone) {
+          setInlineAlert('qcAlert', 'Vui lòng nhập Số điện thoại đã đăng ký để xác nhận hủy ca.');
+          $('qcPhoneInput').focus();
+          return;
+        }
+        if (!/^0[1-9][0-9]{8,9}$/.test(phone)) {
+          setInlineAlert('qcAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0).');
+          $('qcPhoneInput').focus();
           return;
         }
 
@@ -2892,7 +3076,8 @@
         callServer('cancelRegistration', {
           registrationId: regId,
           hoTen: hoTen,
-          soDienThoai: phone
+          soDienThoai: phone,
+          activeWeekKey: state.weekKey
         })
           .then(function (res) {
             setButtonLoading(btn, false);
@@ -2912,11 +3097,12 @@
       }
 
       // =====================================================================
-      // QUẢN TRỊ: ĐĂNG NHẬP, LỊCH TUẦN, NHẬP CTV/TV, CSV, ĐỔI MẬT KHẨU
+      // QUẢN TRỊ: ĐA TÀI KHOẢN, LỊCH TUẦN, NHẬP CTV/TV, CSV, ĐỔI MẬT KHẨU
       // =====================================================================
 
-      function setAdminSession(token) {
+      function setAdminSession(token, account) {
         state.adminToken = token || '';
+        state.currentAdmin = token ? (account || state.currentAdmin) : null;
         try {
           if (state.adminToken) sessionStorage.setItem(ADMIN_TOKEN_KEY, state.adminToken);
           else sessionStorage.removeItem(ADMIN_TOKEN_KEY);
@@ -2924,11 +3110,28 @@
 
         $('adminLoginCard').classList.toggle('hidden', Boolean(state.adminToken));
         $('adminPanel').classList.toggle('hidden', !state.adminToken);
+        renderAdminIdentity();
+      }
+
+      function renderAdminIdentity() {
+        var acc = state.currentAdmin;
+        if (!acc) return;
+        $('adminIdentityName').textContent = acc.hoTen || acc.username;
+        $('adminIdentityUser').textContent = '(@' + acc.username + ')';
+        var isSuper = acc.role === 'SUPER_ADMIN';
+        var roleBadge = $('adminIdentityRole');
+        roleBadge.textContent = isSuper ? 'Quản trị chính' : 'Quản trị viên';
+        roleBadge.className = 'badge ' + (isSuper ? 'badge-super' : 'badge-admin');
+        $('settingsAccountInfo').innerHTML =
+          'Đang đổi mật khẩu cho tài khoản <strong>@' + escapeHtml(acc.username) + '</strong> (' + escapeHtml(acc.hoTen || '') + '). ' +
+          'Mật khẩu mới được mã hóa SHA-256 + salt và không ảnh hưởng tới các quản trị viên khác.';
+        $('adminCreateAccountCard').classList.toggle('hidden', !isSuper);
+        $('adminAccountsReadOnlyNotice').classList.toggle('hidden', isSuper);
       }
 
       function handleAdminAuthError(res) {
         if (res && res.authExpired) {
-          setAdminSession('');
+          setAdminSession('', null);
           setInlineAlert('adminLoginAlert', res.error || 'Phiên quản trị đã hết hạn. Vui lòng đăng nhập lại.', 'warning');
           showToast(res.error || 'Phiên quản trị đã hết hạn.', 'error');
           return true;
@@ -2939,16 +3142,23 @@
       function handleAdminLogin(ev) {
         ev.preventDefault();
         setInlineAlert('adminLoginAlert', '');
+        var username = $('adminUsernameInput').value.trim().toLowerCase();
         var pwd = $('adminPasswordInput').value;
+        if (!username) {
+          setInlineAlert('adminLoginAlert', 'Vui lòng nhập Tên đăng nhập (mặc định ban đầu: admin).');
+          $('adminUsernameInput').focus();
+          return;
+        }
         if (!pwd.trim()) {
-          setInlineAlert('adminLoginAlert', 'Vui lòng nhập mật khẩu quản trị.');
+          setInlineAlert('adminLoginAlert', 'Vui lòng nhập Mật khẩu quản trị.');
+          $('adminPasswordInput').focus();
           return;
         }
 
         var btn = $('btnAdminLogin');
         setButtonLoading(btn, true, 'Đang kiểm tra...');
 
-        callServer('adminLogin', pwd)
+        callServer('adminLogin', username, pwd)
           .then(function (res) {
             setButtonLoading(btn, false);
             if (!res || !res.ok) {
@@ -2956,7 +3166,7 @@
               return;
             }
             $('adminPasswordInput').value = '';
-            setAdminSession(res.token);
+            setAdminSession(res.token, res.account || null);
             showToast(res.message, 'success');
             loadAdminDashboard(state.weekKey);
           })
@@ -2970,6 +3180,7 @@
         if (!state.adminToken) return;
         $('adminRegsContainer').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
         $('adminMembersContainer').innerHTML = '<div class="skeleton"></div>';
+        $('adminAccountsContainer').innerHTML = '<div class="skeleton"></div>';
         callServer('adminGetDashboard', state.adminToken, weekKey || state.weekKey)
           .then(function (res) {
             if (handleAdminAuthError(res)) return;
@@ -2979,12 +3190,264 @@
             }
             state.adminWeekData = res.data.week;
             state.adminMembers = res.data.members || [];
+            if (res.data.currentAdmin) state.currentAdmin = res.data.currentAdmin;
+            state.adminAccounts = res.data.adminAccounts || [];
+            renderAdminIdentity();
             renderAdminRegistrations();
             renderAdminMembers();
+            renderAdminAccounts();
           })
           .catch(function (err) {
             showToast(err.message, 'error');
           });
+      }
+
+      function refreshAdminAccountsOnly() {
+        if (!state.adminToken) return;
+        var btn = $('btnRefreshAdminAccounts');
+        setButtonLoading(btn, true, 'Đang tải...');
+        callServer('adminListAccounts', state.adminToken)
+          .then(function (res) {
+            setButtonLoading(btn, false);
+            if (handleAdminAuthError(res)) return;
+            if (!res || !res.ok) {
+              showToast((res && res.error) || 'Không thể tải danh sách tài khoản.', 'error');
+              return;
+            }
+            if (res.currentAdmin) state.currentAdmin = res.currentAdmin;
+            state.adminAccounts = res.adminAccounts || [];
+            renderAdminIdentity();
+            renderAdminAccounts();
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false);
+            showToast(err.message, 'error');
+          });
+      }
+
+      function renderAdminAccounts() {
+        var list = state.adminAccounts || [];
+        var isSuper = Boolean(state.currentAdmin && state.currentAdmin.role === 'SUPER_ADMIN');
+        var selfId = state.currentAdmin ? state.currentAdmin.id : '';
+
+        var superCount = 0;
+        var adminCount = 0;
+        var activeCount = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].role === 'SUPER_ADMIN') superCount++;
+          else adminCount++;
+          if (list[i].status === 'ACTIVE') activeCount++;
+        }
+        $('adminAccountsSummary').textContent =
+          'Tổng ' + list.length + ' tài khoản (Quản trị chính: ' + superCount + ' · Quản trị viên: ' + adminCount + ' · Đang hoạt động: ' + activeCount + ')';
+
+        var container = $('adminAccountsContainer');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="empty-state">Chưa có tài khoản quản trị nào.</div>';
+          return;
+        }
+
+        var desktopHtml = '<div class="admin-desktop-only"><div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+          '<th>Tên đăng nhập</th><th>Họ tên</th><th>Vai trò</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th>' +
+          (isSuper ? '<th>Thao tác</th>' : '') +
+          '</tr></thead><tbody>';
+
+        var mobileHtml = '<div class="admin-mobile-only"><div class="admin-card-list">';
+
+        for (var j = 0; j < list.length; j++) {
+          var a = list[j];
+          var isSelf = a.id === selfId;
+          var roleBadge = a.role === 'SUPER_ADMIN'
+            ? '<span class="badge badge-super">Quản trị chính</span>'
+            : '<span class="badge badge-admin">Quản trị viên</span>';
+          var statusBadge = a.status === 'ACTIVE'
+            ? '<span class="badge badge-active">Hoạt động</span>'
+            : '<span class="badge badge-locked">Đã khóa</span>';
+          var selfPill = isSelf ? ' <span class="today-pill" style="vertical-align:middle;">Bạn</span>' : '';
+
+          desktopHtml += '<tr>';
+          desktopHtml += '<td class="mono"><strong>@' + escapeHtml(a.username) + '</strong>' + selfPill + '</td>';
+          desktopHtml += '<td><strong>' + escapeHtml(a.hoTen) + '</strong>' + (a.taoBoi ? '<div class="shift-time">Tạo bởi: ' + escapeHtml(a.taoBoi) + '</div>' : '') + '</td>';
+          desktopHtml += '<td>' + roleBadge + '</td>';
+          desktopHtml += '<td>' + statusBadge + '</td>';
+          desktopHtml += '<td class="shift-time">' + escapeHtml(a.dangNhapCuoi || 'Chưa đăng nhập') + '</td>';
+          if (isSuper) {
+            desktopHtml += '<td style="white-space:nowrap;">' +
+              '<button type="button" class="btn btn-secondary btn-xs" data-admin-edit-acc="' + escapeHtml(a.id) + '">Sửa / Đổi MK</button>' +
+              (!isSelf ? ' <button type="button" class="btn btn-danger-outline btn-xs" data-admin-del-acc="' + escapeHtml(a.id) + '">Xóa</button>' : '') +
+              '</td>';
+          }
+          desktopHtml += '</tr>';
+
+          mobileHtml += '<div class="admin-item-card">';
+          mobileHtml += '<div class="admin-item-head"><div><strong>' + escapeHtml(a.hoTen) + '</strong>' + selfPill + '<div class="mono" style="color:var(--text-secondary);margin-top:2px;">@' + escapeHtml(a.username) + '</div></div>' + roleBadge + '</div>';
+          mobileHtml += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--text-secondary);">' + statusBadge + '<span>Đăng nhập cuối: ' + escapeHtml(a.dangNhapCuoi || 'Chưa có') + '</span></div>';
+          if (isSuper) {
+            mobileHtml += '<div class="admin-item-actions">' +
+              '<button type="button" class="btn btn-secondary btn-xs" data-admin-edit-acc="' + escapeHtml(a.id) + '">✏️ Sửa / Đổi MK</button>' +
+              (!isSelf ? '<button type="button" class="btn btn-danger-outline btn-xs" data-admin-del-acc="' + escapeHtml(a.id) + '">🗑️ Xóa</button>' : '') +
+              '</div>';
+          }
+          mobileHtml += '</div>';
+        }
+
+        desktopHtml += '</tbody></table></div></div>';
+        mobileHtml += '</div></div>';
+        container.innerHTML = mobileHtml + desktopHtml;
+      }
+
+      function handleCreateAdminAccount(ev) {
+        ev.preventDefault();
+        setInlineAlert('createAdminAlert', '');
+
+        var username = $('newAdminUsername').value.trim().toLowerCase();
+        var hoTen = $('newAdminHoTen').value.trim();
+        var password = $('newAdminPassword').value;
+        var role = $('newAdminRole').value;
+
+        if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(username)) {
+          setInlineAlert('createAdminAlert', 'Tên đăng nhập 3–32 ký tự: chỉ gồm chữ thường không dấu, số, dấu ".", "_", "-" (bắt đầu bằng chữ hoặc số).');
+          $('newAdminUsername').focus();
+          return;
+        }
+        if (hoTen.length < 2) {
+          setInlineAlert('createAdminAlert', 'Vui lòng nhập Họ tên hiển thị (tối thiểu 2 ký tự).');
+          $('newAdminHoTen').focus();
+          return;
+        }
+        if (password.trim().length < 6) {
+          setInlineAlert('createAdminAlert', 'Mật khẩu ban đầu phải có ít nhất 6 ký tự.');
+          $('newAdminPassword').focus();
+          return;
+        }
+
+        var btn = $('btnCreateAdminAccount');
+        setButtonLoading(btn, true, 'Đang tạo tài khoản...');
+        callServer('adminCreateAccount', state.adminToken, {
+          username: username,
+          hoTen: hoTen,
+          password: password,
+          role: role
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false);
+            if (handleAdminAuthError(res)) return;
+            if (!res || !res.ok) {
+              setInlineAlert('createAdminAlert', (res && res.error) || 'Không thể tạo tài khoản quản trị.');
+              return;
+            }
+            $('newAdminUsername').value = '';
+            $('newAdminHoTen').value = '';
+            $('newAdminPassword').value = '';
+            $('newAdminRole').value = 'ADMIN';
+            state.adminAccounts = res.adminAccounts || [];
+            renderAdminAccounts();
+            setInlineAlert('createAdminAlert', res.message, 'success');
+            showToast(res.message, 'success');
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false);
+            setInlineAlert('createAdminAlert', err.message);
+          });
+      }
+
+      function openEditAdminModal(accountId) {
+        var found = null;
+        for (var i = 0; i < state.adminAccounts.length; i++) {
+          if (state.adminAccounts[i].id === accountId) { found = state.adminAccounts[i]; break; }
+        }
+        if (!found) return;
+        var isSelf = Boolean(state.currentAdmin && state.currentAdmin.id === found.id);
+
+        $('editAccId').value = found.id;
+        $('editAccUsernameText').textContent = '@' + found.username + (isSelf ? ' (Tài khoản của bạn)' : '');
+        $('editAccHoTen').value = found.hoTen;
+        $('editAccRole').value = found.role;
+        $('editAccRole').disabled = isSelf;
+        $('editAccStatus').value = found.status;
+        $('editAccStatus').disabled = isSelf;
+        $('editAccNewPassword').value = '';
+        setInlineAlert('editAccAlert', '');
+        $('editAdminModal').classList.add('open');
+      }
+
+      function closeEditAdminModal() {
+        $('editAdminModal').classList.remove('open');
+        setButtonLoading($('btnEditAccSave'), false);
+      }
+
+      function handleEditAdminSubmit(ev) {
+        ev.preventDefault();
+        setInlineAlert('editAccAlert', '');
+
+        var newPwd = $('editAccNewPassword').value;
+        if (newPwd && newPwd.trim().length < 6) {
+          setInlineAlert('editAccAlert', 'Mật khẩu mới phải có ít nhất 6 ký tự (hoặc để trống nếu không đổi).');
+          return;
+        }
+
+        var btn = $('btnEditAccSave');
+        setButtonLoading(btn, true, 'Đang lưu...');
+
+        callServer('adminUpdateAccount', state.adminToken, {
+          id: $('editAccId').value,
+          hoTen: $('editAccHoTen').value.trim(),
+          role: $('editAccRole').value,
+          status: $('editAccStatus').value,
+          newPassword: newPwd.trim()
+        })
+          .then(function (res) {
+            setButtonLoading(btn, false);
+            if (handleAdminAuthError(res)) { closeEditAdminModal(); return; }
+            if (!res || !res.ok) {
+              setInlineAlert('editAccAlert', (res && res.error) || 'Cập nhật tài khoản thất bại.');
+              return;
+            }
+            closeEditAdminModal();
+            if (res.currentAdmin) state.currentAdmin = res.currentAdmin;
+            state.adminAccounts = res.adminAccounts || [];
+            renderAdminIdentity();
+            renderAdminAccounts();
+            showToast(res.message, 'success');
+          })
+          .catch(function (err) {
+            setButtonLoading(btn, false);
+            setInlineAlert('editAccAlert', err.message);
+          });
+      }
+
+      function promptDeleteAdminAccount(accountId) {
+        var found = null;
+        for (var i = 0; i < state.adminAccounts.length; i++) {
+          if (state.adminAccounts[i].id === accountId) { found = state.adminAccounts[i]; break; }
+        }
+        if (!found) return;
+        openConfirmModal({
+          title: 'Xóa tài khoản quản trị?',
+          bodyHtml: 'Bạn có chắc muốn xóa tài khoản quản trị <strong>@' + escapeHtml(found.username) + '</strong> (' + escapeHtml(found.hoTen) + ')?<br>Phiên đang đăng nhập của tài khoản này sẽ bị ngắt ngay lập tức.',
+          confirmText: 'Xóa tài khoản',
+          confirmClass: 'btn-danger',
+          onConfirm: function () {
+            var okBtn = $('btnConfirmOk');
+            setButtonLoading(okBtn, true, 'Đang xóa...');
+            callServer('adminDeleteAccount', state.adminToken, found.id)
+              .then(function (res) {
+                closeConfirmModal();
+                if (handleAdminAuthError(res)) return;
+                if (!res || !res.ok) {
+                  showToast((res && res.error) || 'Không thể xóa tài khoản.', 'error');
+                  return;
+                }
+                state.adminAccounts = res.adminAccounts || [];
+                renderAdminAccounts();
+                showToast(res.message, 'success');
+              })
+              .catch(function (err) {
+                closeConfirmModal();
+                showToast(err.message, 'error');
+              });
+          }
+        });
       }
 
       function renderAdminRegistrations() {
@@ -3206,6 +3669,18 @@
         ev.preventDefault();
         setInlineAlert('editRegAlert', '');
 
+        var soDienThoai = normalizePhoneInput($('editRegSoDienThoai').value);
+        if (!soDienThoai) {
+          setInlineAlert('editRegAlert', 'Vui lòng nhập Số điện thoại (bắt buộc).');
+          $('editRegSoDienThoai').focus();
+          return;
+        }
+        if (!/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) {
+          setInlineAlert('editRegAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0).');
+          $('editRegSoDienThoai').focus();
+          return;
+        }
+
         var btn = $('btnEditRegSave');
         setButtonLoading(btn, true, 'Đang lưu...');
 
@@ -3213,7 +3688,7 @@
           id: $('editRegId').value,
           hoTen: $('editRegHoTen').value.trim(),
           doiTuong: $('editRegDoiTuong').value,
-          soDienThoai: normalizePhoneInput($('editRegSoDienThoai').value),
+          soDienThoai: soDienThoai,
           date: $('editRegDate').value,
           shiftCode: $('editRegShift').value,
           ghiChu: $('editRegGhiChu').value.trim(),
@@ -3284,7 +3759,8 @@
         var doiTuong = roleEl ? roleEl.value : '';
 
         if (hoTen.length < 2) { showToast('Vui lòng nhập Họ tên hợp lệ.', 'error'); return; }
-        if (soDienThoai && !/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) { showToast('Số điện thoại không hợp lệ (10–11 số Việt Nam, bắt đầu bằng 0; hoặc để trống).', 'error'); return; }
+        if (!soDienThoai) { showToast('Vui lòng nhập Số điện thoại (bắt buộc).', 'error'); $('memSoDienThoai').focus(); return; }
+        if (!/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) { showToast('Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0).', 'error'); $('memSoDienThoai').focus(); return; }
         if (!doiTuong) { showToast('Vui lòng tích chọn CTV hoặc TV.', 'error'); return; }
 
         var btn = $('btnAddMember');
@@ -3388,13 +3864,26 @@
       function handleEditMemberSubmit(ev) {
         ev.preventDefault();
         setInlineAlert('editMemAlert', '');
+
+        var soDienThoai = normalizePhoneInput($('editMemSoDienThoai').value);
+        if (!soDienThoai) {
+          setInlineAlert('editMemAlert', 'Vui lòng nhập Số điện thoại (bắt buộc).');
+          $('editMemSoDienThoai').focus();
+          return;
+        }
+        if (!/^0[1-9][0-9]{8,9}$/.test(soDienThoai)) {
+          setInlineAlert('editMemAlert', 'Số điện thoại không hợp lệ (cần 10–11 chữ số Việt Nam, bắt đầu bằng số 0).');
+          $('editMemSoDienThoai').focus();
+          return;
+        }
+
         var btn = $('btnEditMemSave');
         setButtonLoading(btn, true, 'Đang lưu...');
 
         callServer('adminUpdateMember', state.adminToken, {
           id: $('editMemId').value,
           hoTen: $('editMemHoTen').value.trim(),
-          soDienThoai: normalizePhoneInput($('editMemSoDienThoai').value),
+          soDienThoai: soDienThoai,
           doiTuong: $('editMemDoiTuong').value
         })
           .then(function (res) {
@@ -3487,9 +3976,10 @@
 
       function handleAdminLogout() {
         var token = state.adminToken;
-        setAdminSession('');
+        setAdminSession('', null);
         state.adminWeekData = null;
         state.adminMembers = [];
+        state.adminAccounts = [];
         callServer('adminLogout', token).catch(function () {});
         showToast('Đã đăng xuất quản trị.', 'info');
       }
@@ -3521,6 +4011,16 @@
               rBtns[i].classList.toggle('active', rBtns[i] === roleFilterBtn);
             }
             renderSchedule();
+            return;
+          }
+
+          var cancelScopeBtn = ev.target.closest('[data-cancel-scope]');
+          if (cancelScopeBtn) {
+            state.cancelSearchScope = cancelScopeBtn.getAttribute('data-cancel-scope');
+            var cBtns = document.querySelectorAll('[data-cancel-scope]');
+            for (var cs = 0; cs < cBtns.length; cs++) {
+              cBtns[cs].classList.toggle('active', cBtns[cs] === cancelScopeBtn);
+            }
             return;
           }
 
@@ -3581,6 +4081,18 @@
           var delMemBtn = ev.target.closest('[data-admin-del-mem]');
           if (delMemBtn) {
             promptDeleteMember(delMemBtn.getAttribute('data-admin-del-mem'));
+            return;
+          }
+
+          var editAccBtn = ev.target.closest('[data-admin-edit-acc]');
+          if (editAccBtn) {
+            openEditAdminModal(editAccBtn.getAttribute('data-admin-edit-acc'));
+            return;
+          }
+
+          var delAccBtn = ev.target.closest('[data-admin-del-acc]');
+          if (delAccBtn) {
+            promptDeleteAdminAccount(delAccBtn.getAttribute('data-admin-del-acc'));
             return;
           }
         });
@@ -3655,14 +4167,18 @@
         $('adminLoginForm').addEventListener('submit', handleAdminLogin);
         $('adminAddMemberForm').addEventListener('submit', handleAddMemberSubmit);
         $('adminBulkImportForm').addEventListener('submit', handleBulkImportSubmit);
+        $('adminCreateAccountForm').addEventListener('submit', handleCreateAdminAccount);
         $('editRegForm').addEventListener('submit', handleEditRegSubmit);
         $('editMemberForm').addEventListener('submit', handleEditMemberSubmit);
+        $('editAdminForm').addEventListener('submit', handleEditAdminSubmit);
         $('adminChangePwdForm').addEventListener('submit', handleChangePwdSubmit);
 
         // Admin toolbar & logout
         $('btnToggleWeekLock').addEventListener('click', handleToggleWeekLock);
         $('btnExportCsv').addEventListener('click', handleExportCsv);
+        $('btnRefreshAdminAccounts').addEventListener('click', refreshAdminAccountsOnly);
         $('btnAdminLogout').addEventListener('click', handleAdminLogout);
+        $('btnQuickAdminLogout').addEventListener('click', handleAdminLogout);
 
         // Modals
         $('btnConfirmCancel').addEventListener('click', closeConfirmModal);
@@ -3672,13 +4188,15 @@
         $('btnQcClose').addEventListener('click', closeQuickCancelModal);
         $('btnEditRegClose').addEventListener('click', closeEditRegModal);
         $('btnEditMemClose').addEventListener('click', closeEditMemberModal);
+        $('btnEditAccClose').addEventListener('click', closeEditAdminModal);
 
         // Close modal when clicking backdrop (chặn đóng nếu nút xác nhận đang gửi dữ liệu)
         var modalClosers = {
           confirmModal: { busyBtn: 'btnConfirmOk', close: closeConfirmModal },
           quickCancelModal: { busyBtn: 'btnQcSubmit', close: closeQuickCancelModal },
           editRegModal: { busyBtn: 'btnEditRegSave', close: closeEditRegModal },
-          editMemberModal: { busyBtn: 'btnEditMemSave', close: closeEditMemberModal }
+          editMemberModal: { busyBtn: 'btnEditMemSave', close: closeEditMemberModal },
+          editAdminModal: { busyBtn: 'btnEditAccSave', close: closeEditAdminModal }
         };
         Object.keys(modalClosers).forEach(function (id) {
           $(id).addEventListener('click', function (ev) {
