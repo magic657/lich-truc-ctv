@@ -28,6 +28,16 @@
       --tv-text: #047857;
       --tv-border: #6ee7b7;
 
+      --cs1-bg: #eef2ff;
+      --cs1-text: #4338ca;
+      --cs1-border: #a5b4fc;
+      --cs1-accent: #4f46e5;
+
+      --cs3-bg: #ffedd5;
+      --cs3-text: #c2410c;
+      --cs3-border: #fdba74;
+      --cs3-accent: #ea580c;
+
       --empty-bg: #fffbeb;
       --empty-border: #f59e0b;
       --empty-text: #b45309;
@@ -433,8 +443,132 @@
       color: var(--text);
     }
 
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
     .stat-box.warn .stat-value {
       color: var(--empty-text);
+    }
+
+    /* Campus Switcher & Sections (Cách B) */
+    .campus-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .campus-tab {
+      appearance: none;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 8px 6px;
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .campus-tab-meta {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .campus-tab:hover:not(.active) {
+      background: var(--surface-muted);
+    }
+
+    .campus-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .campus-tab.tab-cs1.active {
+      background: var(--cs1-accent);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    .campus-tab.tab-cs3.active {
+      background: var(--cs3-accent);
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
+    }
+
+    .campus-section {
+      margin-bottom: 18px;
+    }
+
+    .campus-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .campus-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .campus-section.campus-cs1 .campus-section-head {
+      background: var(--cs1-bg);
+      border-color: var(--cs1-border);
+      border-left: 5px solid var(--cs1-accent);
+    }
+
+    .campus-section.campus-cs3 .campus-section-head {
+      background: var(--cs3-bg);
+      border-color: var(--cs3-border);
+      border-left: 5px solid var(--cs3-accent);
+    }
+
+    .campus-section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .campus-section.campus-cs1 .campus-section-title {
+      color: var(--cs1-text);
+    }
+
+    .campus-section.campus-cs3 .campus-section-title {
+      color: var(--cs3-text);
+    }
+
+    .campus-section-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* Filter Bar */
@@ -649,6 +783,24 @@
       background: var(--tv-bg);
       color: var(--tv-text);
       border-color: var(--tv-border);
+    }
+
+    .badge-cs1 {
+      background: var(--cs1-bg);
+      color: var(--cs1-text);
+      border-color: var(--cs1-border);
+    }
+
+    .badge-cs3 {
+      background: var(--cs3-bg);
+      color: var(--cs3-text);
+      border-color: var(--cs3-border);
+    }
+
+    .badge-campus-none {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border-color: var(--border);
     }
 
     .badge-empty {
@@ -1120,44 +1272,37 @@
 
     .picker-day-slots {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 8px;
     }
 
-    .slot-check {
-      position: relative;
+    .slot-card {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
       padding: 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--surface);
-      cursor: pointer;
-      min-height: 76px;
       transition: all 0.15s;
-      user-select: none;
     }
 
-    .slot-check.is-empty-slot {
-      border-style: dashed;
-      border-color: var(--empty-border);
-      background: var(--empty-bg);
+    .slot-card.selected-cs1 {
+      border-color: var(--cs1-accent);
+      background: var(--cs1-bg);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
     }
 
-    .slot-check.is-checked {
-      border-style: solid;
-      border-color: var(--primary);
-      background: #eff6ff;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    .slot-card.selected-cs3 {
+      border-color: var(--cs3-accent);
+      background: var(--cs3-bg);
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.14);
     }
 
-    .slot-check.is-disabled {
+    .slot-card.is-disabled {
       background: var(--past-bg);
-      border-style: solid;
       border-color: var(--border);
-      opacity: 0.62;
-      cursor: not-allowed;
+      opacity: 0.65;
     }
 
     .slot-check-top {
@@ -1165,13 +1310,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-    }
-
-    .slot-check input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin: 0;
-      accent-color: var(--primary);
     }
 
     .slot-check-label {
@@ -1182,6 +1320,89 @@
     .slot-check-meta {
       font-size: 11.5px;
       color: var(--text-secondary);
+    }
+
+    .slot-campus-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .campus-pick-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      min-height: 46px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .campus-pick-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .campus-pick-btn.is-empty-campus:not(.active):not(:disabled) {
+      border-style: dashed;
+      border-color: var(--empty-border);
+      background: var(--empty-bg);
+    }
+
+    .campus-pick-btn.pick-cs1:hover:not(:disabled):not(.active) {
+      border-color: var(--cs1-accent);
+      background: var(--cs1-bg);
+    }
+
+    .campus-pick-btn.pick-cs3:hover:not(:disabled):not(.active) {
+      border-color: var(--cs3-accent);
+      background: var(--cs3-bg);
+    }
+
+    .campus-pick-btn.pick-cs1.active {
+      border-style: solid;
+      border-color: var(--cs1-accent);
+      background: var(--cs1-accent);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(79, 70, 229, 0.28);
+    }
+
+    .campus-pick-btn.pick-cs3.active {
+      border-style: solid;
+      border-color: var(--cs3-accent);
+      background: var(--cs3-accent);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(234, 88, 12, 0.28);
+    }
+
+    .campus-pick-code {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .campus-pick-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.15;
+    }
+
+    .campus-pick-btn.is-empty-campus:not(.active):not(:disabled) .campus-pick-sub {
+      color: var(--empty-text);
+    }
+
+    .campus-pick-btn.active .campus-pick-sub {
+      color: rgba(255, 255, 255, 0.92);
     }
 
     /* Cancel Results & Admin Lists */
@@ -1646,21 +1867,42 @@
     <!-- TAB 1: LỊCH TRỰC                                             -->
     <!-- ============================================================ -->
     <section id="tab-schedule" class="view-section active">
+      <div class="campus-tabs" role="tablist" aria-label="Chọn cơ sở xem lịch">
+        <button type="button" class="campus-tab active" data-campus-view="ALL" id="campusTabAll">
+          <span>🏢 Cả 2 cơ sở</span>
+          <span class="campus-tab-meta" id="campusTabAllMeta">CS1 &amp; CS3</span>
+        </button>
+        <button type="button" class="campus-tab tab-cs1" data-campus-view="CS1" id="campusTabCS1">
+          <span>📍 CS1</span>
+          <span class="campus-tab-meta" id="campusTabCS1Meta">0 lượt</span>
+        </button>
+        <button type="button" class="campus-tab tab-cs3" data-campus-view="CS3" id="campusTabCS3">
+          <span>📍 CS3</span>
+          <span class="campus-tab-meta" id="campusTabCS3Meta">0 lượt</span>
+        </button>
+      </div>
+
       <div class="summary-strip" id="summaryStrip">
         <div class="stat-box">
-          <span class="stat-label">Tổng lượt trực</span>
+          <div>
+            <div class="stat-label" id="statTotalLabel">Tổng lượt trực</div>
+            <div class="stat-sub" id="statTotalSub"></div>
+          </div>
           <span class="stat-value" id="statTotal">0</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Lượt CTV</span>
+          <span class="stat-label" id="statCtvLabel">Lượt CTV</span>
           <span class="stat-value" style="color:var(--ctv-text)" id="statCtv">0</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Lượt TV</span>
+          <span class="stat-label" id="statTvLabel">Lượt TV</span>
           <span class="stat-value" style="color:var(--tv-text)" id="statTv">0</span>
         </div>
         <div class="stat-box warn" id="statEmptyBox">
-          <span class="stat-label">Ca chưa có người</span>
+          <div>
+            <div class="stat-label" id="statEmptyLabel">Ca CS1/CS3 trống</div>
+            <div class="stat-sub" id="statEmptySub"></div>
+          </div>
           <span class="stat-value" id="statEmpty">0</span>
         </div>
       </div>
@@ -1694,7 +1936,7 @@
     <section id="tab-register" class="view-section">
       <div class="card">
         <h2 class="card-title">Đăng ký lịch trực tuần <span id="regWeekLabel"></span></h2>
-        <p class="card-desc">Chọn đối tượng CTV hoặc TV và tích một hoặc nhiều ca trực phù hợp. Không giới hạn số người mỗi ca.</p>
+        <p class="card-desc">Chọn đối tượng CTV hoặc TV và chọn trực tiếp <strong>CS1</strong> hoặc <strong>CS3</strong> cho từng ca trực. Bạn có thể đăng ký trộn cả CS1 và CS3 cho các ca khác nhau trong cùng 1 lần gửi (không giới hạn số người mỗi ca).</p>
 
         <div id="regInlineAlert"></div>
 
@@ -1737,9 +1979,10 @@
 
           <div class="form-group">
             <div class="shift-picker-header">
-              <span class="form-label" style="margin:0;">Chọn ca trực <span class="req">*</span> (<span id="selectedShiftCount">0</span> ca đã chọn)</span>
+              <span class="form-label" style="margin:0;">Chọn ca trực &amp; cơ sở (CS1 / CS3) <span class="req">*</span> — <span id="selectedShiftCount">0</span> ca đã chọn <span id="selectedCampusBreakdown" class="shift-time"></span></span>
               <button type="button" id="btnClearShifts" class="btn btn-secondary btn-xs">Bỏ chọn tất cả</button>
             </div>
+            <div class="form-hint" style="margin:0 0 10px;">Bấm trực tiếp <strong>CS1</strong> hoặc <strong>CS3</strong> trên từng ca muốn trực (bấm lại để bỏ chọn; mỗi ca chỉ trực được 1 cơ sở).</div>
             <div id="shiftPickerGrid" class="shift-picker-grid"></div>
           </div>
 
@@ -1842,9 +2085,14 @@
             </div>
 
             <div class="filter-bar" style="margin-bottom:12px;">
+              <div class="segmented" style="width:240px;" role="group" aria-label="Lọc theo cơ sở">
+                <button type="button" class="seg-btn active" data-admin-campus-filter="ALL">Tất cả CS</button>
+                <button type="button" class="seg-btn" data-admin-campus-filter="CS1">CS1</button>
+                <button type="button" class="seg-btn" data-admin-campus-filter="CS3">CS3</button>
+              </div>
               <div class="search-wrap">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="adminRegSearchInput" placeholder="Tìm theo họ tên hoặc số điện thoại...">
+                <input type="text" id="adminRegSearchInput" placeholder="Tìm theo họ tên, SĐT hoặc CS1/CS3...">
               </div>
             </div>
 
@@ -2076,12 +2324,22 @@
           <label class="form-label" for="editRegHoTen">Họ và tên <span class="req">*</span></label>
           <input type="text" id="editRegHoTen" maxlength="100" required>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="editRegDoiTuong">Đối tượng <span class="req">*</span></label>
-          <select id="editRegDoiTuong" required>
-            <option value="CTV">CTV (Cộng tác viên)</option>
-            <option value="TV">TV (Thành viên)</option>
-          </select>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="editRegDoiTuong">Đối tượng <span class="req">*</span></label>
+            <select id="editRegDoiTuong" required>
+              <option value="CTV">CTV (Cộng tác viên)</option>
+              <option value="TV">TV (Thành viên)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="editRegCoSo">Cơ sở trực <span class="req">*</span></label>
+            <select id="editRegCoSo" required>
+              <option value="">-- Chọn cơ sở --</option>
+              <option value="CS1">CS1 (Cơ sở 1)</option>
+              <option value="CS3">CS3 (Cơ sở 3)</option>
+            </select>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label" for="editRegSoDienThoai">Số điện thoại <span class="req">*</span></label>
@@ -2208,9 +2466,10 @@
         activeAdminSubtab: 'regs',
         weekKey: '',
         weekData: null,
+        campusView: 'ALL', // 'ALL' | 'CS1' | 'CS3'
         roleFilter: 'ALL',
         searchQuery: '',
-        selectedShifts: {}, // { 'YYYY-MM-DD|SANG': true }
+        selectedShifts: {}, // { 'YYYY-MM-DD|SANG': 'CS1' | 'CS3' }
         cancelSearchScope: 'WEEK', // 'WEEK' | 'ALL'
         cancelLookupItems: [],
         cancelLookupMeta: { hoTen: '', soDienThoai: '', allWeeks: false },
@@ -2219,6 +2478,7 @@
         adminWeekData: null,
         adminMembers: [],
         adminAccounts: [],
+        adminRegCampusFilter: 'ALL', // 'ALL' | 'CS1' | 'CS3'
         adminRegSearch: '',
         adminMemberFilter: 'ALL',
         adminMemberSearch: '',
@@ -2534,13 +2794,59 @@
         renderShiftPicker();
       }
 
+      function buildCampusBadgeHtml(coSo) {
+        if (coSo === 'CS1') return '<span class="badge badge-cs1">CS1</span>';
+        if (coSo === 'CS3') return '<span class="badge badge-cs3">CS3</span>';
+        return '<span class="badge badge-campus-none">Chưa chọn CS</span>';
+      }
+
+      function getSlotCampusStats(slot, campusCode) {
+        if (slot && slot.campusStats && slot.campusStats[campusCode]) {
+          return slot.campusStats[campusCode];
+        }
+        var ctv = 0;
+        var tv = 0;
+        var list = (slot && slot.entries) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].coSo !== campusCode) continue;
+          if (list[i].doiTuong === 'CTV') ctv++;
+          else tv++;
+        }
+        return { ctvCount: ctv, tvCount: tv, totalCount: ctv + tv };
+      }
+
+      function getSummaryByCampus(data, campusCode) {
+        if (data && data.summary && data.summary.byCampus && data.summary.byCampus[campusCode]) {
+          return data.summary.byCampus[campusCode];
+        }
+        var total = 0;
+        var ctv = 0;
+        var tv = 0;
+        var empty = 0;
+        var slots = (data && data.slots) || [];
+        for (var i = 0; i < slots.length; i++) {
+          var st = getSlotCampusStats(slots[i], campusCode);
+          total += st.totalCount;
+          ctv += st.ctvCount;
+          tv += st.tvCount;
+          if (st.totalCount === 0) empty++;
+        }
+        return {
+          totalRegistrations: total,
+          totalCtvSlots: ctv,
+          totalTvSlots: tv,
+          emptySlotCount: empty,
+          filledSlotCount: slots.length - empty
+        };
+      }
+
       function renderWeekChrome() {
         var d = state.weekData;
         if (!d) return;
 
         $('weekRangeText').textContent = 'Tuần ' + d.weekRangeLabel;
         $('weekMetaText').textContent = 'Giờ máy chủ (VN): ' + d.serverNowDisplay;
-        $('serverTimeLabel').textContent = 'T2–T6 · Sáng 08:00–11:00 · Chiều 14:00–17:00 · ' + d.timezone;
+        $('serverTimeLabel').textContent = 'T2–T6 · Sáng 08:00–11:00 · Chiều 14:00–17:00 · CS1 & CS3';
         $('jumpDateInput').value = d.weekKey;
         $('regWeekLabel').textContent = d.weekRangeLabel;
         $('cancelWeekLabel').textContent = d.weekRangeLabel;
@@ -2553,21 +2859,52 @@
         var allPast = d.slots.length > 0 && d.slots.every(function (s) { return s.isPast; });
         $('weekAllPastBanner').classList.toggle('hidden', !allPast || d.isLocked);
 
-        $('statTotal').textContent = d.summary.totalRegistrations;
-        $('statCtv').textContent = d.summary.totalCtvSlots;
-        $('statTv').textContent = d.summary.totalTvSlots;
-        $('statEmpty').textContent = d.summary.emptySlotCount;
-        $('statEmptyBox').classList.toggle('warn', d.summary.emptySlotCount > 0);
+        var cs1Sum = getSummaryByCampus(d, 'CS1');
+        var cs3Sum = getSummaryByCampus(d, 'CS3');
+        $('campusTabAllMeta').textContent = 'Tổng ' + d.summary.totalRegistrations + ' lượt';
+        $('campusTabCS1Meta').textContent = cs1Sum.totalRegistrations + ' lượt' + (cs1Sum.emptySlotCount > 0 ? ' · trống ' + cs1Sum.emptySlotCount : ' · đủ ca');
+        $('campusTabCS3Meta').textContent = cs3Sum.totalRegistrations + ' lượt' + (cs3Sum.emptySlotCount > 0 ? ' · trống ' + cs3Sum.emptySlotCount : ' · đủ ca');
+
+        if (state.campusView === 'CS1' || state.campusView === 'CS3') {
+          var activeSum = state.campusView === 'CS1' ? cs1Sum : cs3Sum;
+          $('statTotalLabel').textContent = 'Tổng lượt ' + state.campusView;
+          $('statTotalSub').textContent = state.campusView === 'CS1' ? 'Cơ sở 1' : 'Cơ sở 3';
+          $('statTotal').textContent = activeSum.totalRegistrations;
+          $('statCtvLabel').textContent = 'CTV (' + state.campusView + ')';
+          $('statCtv').textContent = activeSum.totalCtvSlots;
+          $('statTvLabel').textContent = 'TV (' + state.campusView + ')';
+          $('statTv').textContent = activeSum.totalTvSlots;
+          $('statEmptyLabel').textContent = 'Ca ' + state.campusView + ' trống';
+          $('statEmptySub').textContent = 'Trong 10 ca/tuần';
+          $('statEmpty').textContent = activeSum.emptySlotCount;
+          $('statEmptyBox').classList.toggle('warn', activeSum.emptySlotCount > 0);
+        } else {
+          var bothEmpty = cs1Sum.emptySlotCount + cs3Sum.emptySlotCount;
+          $('statTotalLabel').textContent = 'Tổng lượt trực';
+          $('statTotalSub').textContent = 'CS1: ' + cs1Sum.totalRegistrations + ' · CS3: ' + cs3Sum.totalRegistrations;
+          $('statTotal').textContent = d.summary.totalRegistrations;
+          $('statCtvLabel').textContent = 'Lượt CTV';
+          $('statCtv').textContent = d.summary.totalCtvSlots;
+          $('statTvLabel').textContent = 'Lượt TV';
+          $('statTv').textContent = d.summary.totalTvSlots;
+          $('statEmptyLabel').textContent = 'Ca CS1/CS3 trống';
+          $('statEmptySub').textContent = 'CS1: ' + cs1Sum.emptySlotCount + ' · CS3: ' + cs3Sum.emptySlotCount;
+          $('statEmpty').textContent = bothEmpty;
+          $('statEmptyBox').classList.toggle('warn', bothEmpty > 0);
+        }
       }
 
       // =====================================================================
-      // RENDER LỊCH TRỰC (MOBILE THEO NGÀY + DESKTOP 5 CỘT x 2 HÀNG)
+      // RENDER LỊCH TRỰC (CÁCH B: TÁCH RÕ CS1 & CS3 TRÊN MOBILE VÀ DESKTOP)
       // =====================================================================
 
-      function filterEntries(entries) {
+      function filterEntries(entries, campusCode) {
         var role = state.roleFilter;
         var q = normalizeSearchText(state.searchQuery);
         return entries.filter(function (item) {
+          if (campusCode !== undefined && campusCode !== null) {
+            if ((item.coSo || '') !== campusCode) return false;
+          }
           if (role !== 'ALL' && item.doiTuong !== role) return false;
           if (q && normalizeSearchText(item.hoTen).indexOf(q) === -1) return false;
           return true;
@@ -2578,13 +2915,16 @@
         var roleBadge = entry.doiTuong === 'CTV'
           ? '<span class="badge badge-ctv">CTV</span>'
           : '<span class="badge badge-tv">TV</span>';
+        var campusBadge = entry.coSo ? buildCampusBadgeHtml(entry.coSo) : '';
         var noteHtml = entry.ghiChu
           ? '<div class="person-note">📝 ' + escapeHtml(entry.ghiChu) + '</div>'
           : '';
+        var descText = slot.dayLabel + ' (' + slot.ddMm + ') - ' + slot.shiftLabel + ' ' + slot.timeRange +
+          (entry.coSo ? ' · ' + entry.coSo : '');
         var quickCancelBtn = (!slot.isPast && !isLocked)
           ? '<button type="button" class="btn btn-secondary btn-xs" data-quick-cancel-id="' + escapeHtml(entry.id) +
             '" data-quick-cancel-name="' + escapeHtml(entry.hoTen) +
-            '" data-quick-cancel-desc="' + escapeHtml(slot.dayLabel + ' (' + slot.ddMm + ') - ' + slot.shiftLabel + ' ' + slot.timeRange) +
+            '" data-quick-cancel-desc="' + escapeHtml(descText) +
             '" title="Hủy ca của bạn">Hủy</button>'
           : '';
 
@@ -2593,6 +2933,7 @@
             '<div class="person-main">' +
               '<div class="person-top">' +
                 roleBadge +
+                campusBadge +
                 '<span class="person-name">' + escapeHtml(entry.hoTen) + '</span>' +
               '</div>' +
               noteHtml +
@@ -2600,6 +2941,168 @@
             quickCancelBtn +
           '</div>'
         );
+      }
+
+      function buildCampusSectionHeaderHtml(campusCode, d) {
+        var sum = getSummaryByCampus(d, campusCode);
+        var title = campusCode === 'CS1' ? '📍 Cơ sở 1 (CS1)' : '📍 Cơ sở 3 (CS3)';
+        var emptyBadge = sum.emptySlotCount > 0
+          ? '<span class="badge badge-empty">⚠ Trống ' + sum.emptySlotCount + ' ca</span>'
+          : '<span class="badge badge-active">✅ Đủ cả 10 ca</span>';
+        return (
+          '<div class="campus-section-head">' +
+            '<div class="campus-section-title">' + title + '</div>' +
+            '<div class="campus-section-badges">' +
+              '<span class="badge ' + (campusCode === 'CS1' ? 'badge-cs1' : 'badge-cs3') + '">Tổng: ' + sum.totalRegistrations + ' lượt</span>' +
+              '<span class="badge badge-ctv">CTV: ' + sum.totalCtvSlots + '</span>' +
+              '<span class="badge badge-tv">TV: ' + sum.totalTvSlots + '</span>' +
+              emptyBadge +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildCampusMobileHtml(campusCode, d, slotByKey, isFiltering) {
+        var html = '<section class="campus-section campus-' + campusCode.toLowerCase() + '">';
+        html += buildCampusSectionHeaderHtml(campusCode, d);
+        html += '<div class="schedule-mobile">';
+
+        for (var dayIdx = 0; dayIdx < d.days.length; dayIdx++) {
+          var day = d.days[dayIdx];
+          var isToday = day.date === d.todayStr;
+          html += '<article class="day-card' + (isToday ? ' is-today' : '') + '">';
+          html += '<div class="day-card-header">';
+          html += '<div class="day-title">' + escapeHtml(day.label) + ' <span style="font-weight:500;color:var(--text-secondary);">(' + escapeHtml(day.ddMm) + ')</span></div>';
+          html += '<div style="display:flex;align-items:center;gap:6px;">' + buildCampusBadgeHtml(campusCode) + (isToday ? '<span class="today-pill">Hôm nay</span>' : '') + '</div>';
+          html += '</div>';
+          html += '<div class="day-shifts">';
+
+          for (var sIdx = 0; sIdx < d.shifts.length; sIdx++) {
+            var shiftDef = d.shifts[sIdx];
+            var slot = slotByKey[day.date + '|' + shiftDef.code];
+            var stats = getSlotCampusStats(slot, campusCode);
+            var filtered = filterEntries(slot.entries, campusCode);
+            var isEmpty = stats.totalCount === 0;
+            var boxCls = 'shift-box' + (isEmpty ? ' is-empty' : '') + (slot.isPast ? ' is-past' : '');
+
+            html += '<div class="' + boxCls + '">';
+            html += '<div class="shift-head">';
+            html += '<div><span class="shift-name">' + escapeHtml(slot.shiftLabel) + '</span> <span class="shift-time">' + escapeHtml(slot.timeRange) + '</span></div>';
+            html += '<div class="shift-counts">';
+            html += '<span class="badge badge-ctv">CTV: ' + stats.ctvCount + '</span>';
+            html += '<span class="badge badge-tv">TV: ' + stats.tvCount + '</span>';
+            if (slot.isPast) html += '<span class="badge badge-past">Đã qua</span>';
+            html += '</div></div>';
+
+            if (isEmpty) {
+              html += '<div class="shift-empty-msg">⚠ ' + escapeHtml(campusCode) + ' chưa có người trực</div>';
+            } else if (filtered.length === 0 && isFiltering) {
+              html += '<div class="form-hint" style="margin:0;">Không có người khớp bộ lọc hiện tại.</div>';
+            } else {
+              html += '<div class="person-list">';
+              for (var eIdx = 0; eIdx < filtered.length; eIdx++) {
+                html += buildEntryItemHtml(filtered[eIdx], slot, d.isLocked);
+              }
+              html += '</div>';
+            }
+
+            if (!slot.isPast && !d.isLocked) {
+              html += '<div class="shift-footer">';
+              html += '<button type="button" class="btn btn-secondary btn-xs" data-pick-slot="' + escapeHtml(slot.slotKey) + '" data-pick-campus="' + escapeHtml(campusCode) + '">+ Đăng ký ' + escapeHtml(campusCode) + '</button>';
+              html += '</div>';
+            }
+            html += '</div>';
+          }
+
+          html += '</div></article>';
+        }
+
+        html += '</div></section>';
+        return html;
+      }
+
+      function buildCampusDesktopHtml(campusCode, d, slotByKey, isFiltering) {
+        var html = '<section class="campus-section campus-' + campusCode.toLowerCase() + '">';
+        html += buildCampusSectionHeaderHtml(campusCode, d);
+        html += '<div class="schedule-table-wrap"><table class="schedule-table"><thead><tr>';
+        html += '<th class="col-shift">Ca (' + escapeHtml(campusCode) + ')</th>';
+        for (var col = 0; col < d.days.length; col++) {
+          var colDay = d.days[col];
+          var colToday = colDay.date === d.todayStr;
+          html += '<th class="' + (colToday ? 'is-today' : '') + '">';
+          html += escapeHtml(colDay.label) + '<div style="font-size:12px;font-weight:500;color:var(--text-secondary);">' + escapeHtml(colDay.ddMm) + (colToday ? ' · Hôm nay' : '') + '</div>';
+          html += '</th>';
+        }
+        html += '</tr></thead><tbody>';
+
+        for (var row = 0; row < d.shifts.length; row++) {
+          var rowShift = d.shifts[row];
+          html += '<tr>';
+          html += '<th class="row-shift">' + escapeHtml(rowShift.label) + '<div class="shift-time">' + escapeHtml(rowShift.timeRange) + '</div></th>';
+
+          for (var c = 0; c < d.days.length; c++) {
+            var cDay = d.days[c];
+            var cellSlot = slotByKey[cDay.date + '|' + rowShift.code];
+            var cellStats = getSlotCampusStats(cellSlot, campusCode);
+            var cellEntries = filterEntries(cellSlot.entries, campusCode);
+            var cellEmpty = cellStats.totalCount === 0;
+            var tdCls = (cellEmpty ? 'cell-empty ' : '') + (cellSlot.isPast ? 'cell-past' : '');
+
+            html += '<td class="' + tdCls.trim() + '"><div class="cell-inner">';
+            html += '<div class="cell-top">';
+            html += '<div class="shift-counts"><span class="badge badge-ctv">CTV: ' + cellStats.ctvCount + '</span><span class="badge badge-tv">TV: ' + cellStats.tvCount + '</span></div>';
+            if (cellSlot.isPast) html += '<span class="badge badge-past">Đã qua</span>';
+            html += '</div>';
+
+            if (cellEmpty) {
+              html += '<div class="shift-empty-msg">⚠ ' + escapeHtml(campusCode) + ' chưa có người</div>';
+            } else if (cellEntries.length === 0 && isFiltering) {
+              html += '<div class="form-hint" style="margin:0;">Không khớp bộ lọc.</div>';
+            } else {
+              html += '<div class="person-list">';
+              for (var k = 0; k < cellEntries.length; k++) {
+                html += buildEntryItemHtml(cellEntries[k], cellSlot, d.isLocked);
+              }
+              html += '</div>';
+            }
+
+            if (!cellSlot.isPast && !d.isLocked) {
+              html += '<div class="shift-footer" style="margin-top:auto;">';
+              html += '<button type="button" class="btn btn-secondary btn-xs" data-pick-slot="' + escapeHtml(cellSlot.slotKey) + '" data-pick-campus="' + escapeHtml(campusCode) + '">+ Đăng ký ' + escapeHtml(campusCode) + '</button>';
+              html += '</div>';
+            }
+            html += '</div></td>';
+          }
+          html += '</tr>';
+        }
+
+        html += '</tbody></table></div></section>';
+        return html;
+      }
+
+      function buildLegacyUnassignedHtml(d) {
+        var legacyItems = [];
+        for (var i = 0; i < d.slots.length; i++) {
+          var slot = d.slots[i];
+          var list = filterEntries(slot.entries, '');
+          for (var j = 0; j < list.length; j++) {
+            legacyItems.push({ entry: list[j], slot: slot });
+          }
+        }
+        if (legacyItems.length === 0) return '';
+        var html = '<section class="card" style="margin-top:12px;">';
+        html += '<h3 class="card-title" style="font-size:15px;">📌 Đăng ký cũ chưa phân cơ sở (' + legacyItems.length + ')</h3>';
+        html += '<p class="card-desc" style="margin-bottom:10px;">Các lượt đăng ký từ trước khi phân CS1 / CS3 (Quản trị có thể sửa để gán cơ sở).</p>';
+        html += '<div class="person-list">';
+        for (var k = 0; k < legacyItems.length; k++) {
+          var it = legacyItems[k];
+          html += '<div class="result-item" style="padding:9px 11px;">';
+          html += '<div><strong>' + escapeHtml(it.slot.dayLabel) + ' (' + escapeHtml(it.slot.ddMm) + ') - ' + escapeHtml(it.slot.shiftLabel) + '</strong></div>';
+          html += '<div style="flex:1;min-width:200px;">' + buildEntryItemHtml(it.entry, it.slot, d.isLocked) + '</div>';
+          html += '</div>';
+        }
+        html += '</div></section>';
+        return html;
       }
 
       function renderSchedule() {
@@ -2612,117 +3115,28 @@
         }
 
         var isFiltering = state.roleFilter !== 'ALL' || state.searchQuery.trim() !== '';
+        var campusesToRender = state.campusView === 'ALL' ? ['CS1', 'CS3'] : [state.campusView];
 
-        // 1. Mobile view: grouped by day (T2 -> T6)
         var mobileHtml = '';
-        for (var dayIdx = 0; dayIdx < d.days.length; dayIdx++) {
-          var day = d.days[dayIdx];
-          var isToday = day.date === d.todayStr;
-          mobileHtml += '<article class="day-card' + (isToday ? ' is-today' : '') + '">';
-          mobileHtml += '<div class="day-card-header">';
-          mobileHtml += '<div class="day-title">' + escapeHtml(day.label) + ' <span style="font-weight:500;color:var(--text-secondary);">(' + escapeHtml(day.ddMm) + ')</span></div>';
-          if (isToday) mobileHtml += '<span class="today-pill">Hôm nay</span>';
-          mobileHtml += '</div>';
-          mobileHtml += '<div class="day-shifts">';
-
-          for (var sIdx = 0; sIdx < d.shifts.length; sIdx++) {
-            var shiftDef = d.shifts[sIdx];
-            var slot = slotByKey[day.date + '|' + shiftDef.code];
-            var filtered = filterEntries(slot.entries);
-            var isEmpty = slot.totalCount === 0;
-            var boxCls = 'shift-box' + (isEmpty ? ' is-empty' : '') + (slot.isPast ? ' is-past' : '');
-
-            mobileHtml += '<div class="' + boxCls + '">';
-            mobileHtml += '<div class="shift-head">';
-            mobileHtml += '<div><span class="shift-name">' + escapeHtml(slot.shiftLabel) + '</span> <span class="shift-time">' + escapeHtml(slot.timeRange) + '</span></div>';
-            mobileHtml += '<div class="shift-counts">';
-            mobileHtml += '<span class="badge badge-ctv">CTV: ' + slot.ctvCount + '</span>';
-            mobileHtml += '<span class="badge badge-tv">TV: ' + slot.tvCount + '</span>';
-            if (slot.isPast) mobileHtml += '<span class="badge badge-past">Đã qua</span>';
-            mobileHtml += '</div></div>';
-
-            if (isEmpty) {
-              mobileHtml += '<div class="shift-empty-msg">⚠ Chưa có người trực</div>';
-            } else if (filtered.length === 0 && isFiltering) {
-              mobileHtml += '<div class="form-hint" style="margin:0;">Không có người khớp bộ lọc hiện tại.</div>';
-            } else {
-              mobileHtml += '<div class="person-list">';
-              for (var eIdx = 0; eIdx < filtered.length; eIdx++) {
-                mobileHtml += buildEntryItemHtml(filtered[eIdx], slot, d.isLocked);
-              }
-              mobileHtml += '</div>';
-            }
-
-            if (!slot.isPast && !d.isLocked) {
-              mobileHtml += '<div class="shift-footer">';
-              mobileHtml += '<button type="button" class="btn btn-secondary btn-xs" data-pick-slot="' + escapeHtml(slot.slotKey) + '">+ Đăng ký ca này</button>';
-              mobileHtml += '</div>';
-            }
-            mobileHtml += '</div>';
-          }
-
-          mobileHtml += '</div></article>';
+        var desktopHtml = '';
+        for (var ci = 0; ci < campusesToRender.length; ci++) {
+          var code = campusesToRender[ci];
+          mobileHtml += buildCampusMobileHtml(code, d, slotByKey, isFiltering);
+          desktopHtml += buildCampusDesktopHtml(code, d, slotByKey, isFiltering);
         }
+
+        if (state.campusView === 'ALL') {
+          var legacyHtml = buildLegacyUnassignedHtml(d);
+          mobileHtml += legacyHtml;
+          desktopHtml += legacyHtml;
+        }
+
         $('scheduleMobileView').innerHTML = mobileHtml;
-
-        // 2. Desktop view: 5 columns (T2-T6) x 2 rows (Sáng, Chiều)
-        var tableHtml = '<div class="schedule-table-wrap"><table class="schedule-table"><thead><tr>';
-        tableHtml += '<th class="col-shift">Ca trực</th>';
-        for (var col = 0; col < d.days.length; col++) {
-          var colDay = d.days[col];
-          var colToday = colDay.date === d.todayStr;
-          tableHtml += '<th class="' + (colToday ? 'is-today' : '') + '">';
-          tableHtml += escapeHtml(colDay.label) + '<div style="font-size:12px;font-weight:500;color:var(--text-secondary);">' + escapeHtml(colDay.ddMm) + (colToday ? ' · Hôm nay' : '') + '</div>';
-          tableHtml += '</th>';
-        }
-        tableHtml += '</tr></thead><tbody>';
-
-        for (var row = 0; row < d.shifts.length; row++) {
-          var rowShift = d.shifts[row];
-          tableHtml += '<tr>';
-          tableHtml += '<th class="row-shift">' + escapeHtml(rowShift.label) + '<div class="shift-time">' + escapeHtml(rowShift.timeRange) + '</div></th>';
-
-          for (var c = 0; c < d.days.length; c++) {
-            var cDay = d.days[c];
-            var cellSlot = slotByKey[cDay.date + '|' + rowShift.code];
-            var cellEntries = filterEntries(cellSlot.entries);
-            var cellEmpty = cellSlot.totalCount === 0;
-            var tdCls = (cellEmpty ? 'cell-empty ' : '') + (cellSlot.isPast ? 'cell-past' : '');
-
-            tableHtml += '<td class="' + tdCls.trim() + '"><div class="cell-inner">';
-            tableHtml += '<div class="cell-top">';
-            tableHtml += '<div class="shift-counts"><span class="badge badge-ctv">CTV: ' + cellSlot.ctvCount + '</span><span class="badge badge-tv">TV: ' + cellSlot.tvCount + '</span></div>';
-            if (cellSlot.isPast) tableHtml += '<span class="badge badge-past">Đã qua</span>';
-            tableHtml += '</div>';
-
-            if (cellEmpty) {
-              tableHtml += '<div class="shift-empty-msg">⚠ Chưa có người trực</div>';
-            } else if (cellEntries.length === 0 && isFiltering) {
-              tableHtml += '<div class="form-hint" style="margin:0;">Không khớp bộ lọc.</div>';
-            } else {
-              tableHtml += '<div class="person-list">';
-              for (var k = 0; k < cellEntries.length; k++) {
-                tableHtml += buildEntryItemHtml(cellEntries[k], cellSlot, d.isLocked);
-              }
-              tableHtml += '</div>';
-            }
-
-            if (!cellSlot.isPast && !d.isLocked) {
-              tableHtml += '<div class="shift-footer" style="margin-top:auto;">';
-              tableHtml += '<button type="button" class="btn btn-secondary btn-xs" data-pick-slot="' + escapeHtml(cellSlot.slotKey) + '">+ Đăng ký</button>';
-              tableHtml += '</div>';
-            }
-            tableHtml += '</div></td>';
-          }
-          tableHtml += '</tr>';
-        }
-
-        tableHtml += '</tbody></table></div>';
-        $('scheduleDesktopView').innerHTML = tableHtml;
+        $('scheduleDesktopView').innerHTML = desktopHtml;
       }
 
       // =====================================================================
-      // FORM ĐĂNG KÝ NHIỀU CA
+      // FORM ĐĂNG KÝ NHIỀU CA (CÁCH B: CHỌN CS1 / CS3 TRỰC TIẾP TRÊN TỪNG CA)
       // =====================================================================
 
       function updateRoleCardStyles(radioName, ctvCardId, tvCardId) {
@@ -2744,15 +3158,24 @@
         // Bỏ những ca đã chọn nhưng hiện đã qua hoặc bị khóa
         var validSelected = {};
         var count = 0;
+        var cs1Selected = 0;
+        var cs3Selected = 0;
         Object.keys(state.selectedShifts).forEach(function (k) {
           var s = slotByKey[k];
-          if (s && !s.isPast && !d.isLocked) {
-            validSelected[k] = true;
+          var chosenCampus = state.selectedShifts[k];
+          if (s && !s.isPast && !d.isLocked && (chosenCampus === 'CS1' || chosenCampus === 'CS3')) {
+            validSelected[k] = chosenCampus;
             count++;
+            if (chosenCampus === 'CS1') cs1Selected++;
+            else cs3Selected++;
           }
         });
         state.selectedShifts = validSelected;
         $('selectedShiftCount').textContent = String(count);
+        var bkParts = [];
+        if (cs1Selected > 0) bkParts.push(cs1Selected + ' ca CS1');
+        if (cs3Selected > 0) bkParts.push(cs3Selected + ' ca CS3');
+        $('selectedCampusBreakdown').textContent = bkParts.length > 0 ? '(' + bkParts.join(' · ') + ')' : '';
 
         var html = '';
         for (var dayIdx = 0; dayIdx < d.days.length; dayIdx++) {
@@ -2766,29 +3189,50 @@
             var slotKey = day.date + '|' + shift.code;
             var slot = slotByKey[slotKey];
             var disabled = slot.isPast || d.isLocked;
-            var checked = Boolean(state.selectedShifts[slotKey]);
-            var cls = 'slot-check' +
-              (slot.totalCount === 0 && !disabled ? ' is-empty-slot' : '') +
-              (checked ? ' is-checked' : '') +
+            var selectedCampus = state.selectedShifts[slotKey] || '';
+            var cs1Stats = getSlotCampusStats(slot, 'CS1');
+            var cs3Stats = getSlotCampusStats(slot, 'CS3');
+
+            var cardCls = 'slot-card' +
+              (selectedCampus === 'CS1' ? ' selected-cs1' : '') +
+              (selectedCampus === 'CS3' ? ' selected-cs3' : '') +
               (disabled ? ' is-disabled' : '');
 
-            html += '<label class="' + cls + '">';
+            html += '<div class="' + cardCls + '">';
             html += '<div class="slot-check-top">';
-            html += '<span class="slot-check-label">' + escapeHtml(shift.label) + '</span>';
-            html += '<input type="checkbox" data-slot-checkbox="' + escapeHtml(slotKey) + '"' +
-              (checked ? ' checked' : '') + (disabled ? ' disabled' : '') + '>';
-            html += '</div>';
-            html += '<div class="slot-check-meta">' + escapeHtml(shift.timeRange) + '</div>';
+            html += '<div><span class="slot-check-label">' + escapeHtml(shift.label) + '</span> <span class="slot-check-meta">' + escapeHtml(shift.timeRange) + '</span></div>';
             if (d.isLocked) {
-              html += '<div class="slot-check-meta" style="color:var(--danger);">🔒 Đã khóa</div>';
+              html += '<span class="badge badge-locked">🔒 Khóa</span>';
             } else if (slot.isPast) {
-              html += '<div class="slot-check-meta">Đã qua</div>';
-            } else if (slot.totalCount === 0) {
-              html += '<div class="slot-check-meta" style="color:var(--empty-text);font-weight:600;">⚠ Chưa có người</div>';
-            } else {
-              html += '<div class="slot-check-meta">CTV: ' + slot.ctvCount + ' · TV: ' + slot.tvCount + '</div>';
+              html += '<span class="badge badge-past">Đã qua</span>';
+            } else if (selectedCampus) {
+              html += '<span class="badge ' + (selectedCampus === 'CS1' ? 'badge-cs1' : 'badge-cs3') + '">✓ ' + escapeHtml(selectedCampus) + '</span>';
             }
-            html += '</label>';
+            html += '</div>';
+
+            html += '<div class="slot-campus-btns">';
+            var campuses = [
+              { code: 'CS1', cls: 'pick-cs1', stats: cs1Stats },
+              { code: 'CS3', cls: 'pick-cs3', stats: cs3Stats }
+            ];
+            for (var ci = 0; ci < campuses.length; ci++) {
+              var cp = campuses[ci];
+              var isActive = !disabled && selectedCampus === cp.code;
+              var isEmptyCampus = !disabled && cp.stats.totalCount === 0;
+              var btnCls = 'campus-pick-btn ' + cp.cls +
+                (isActive ? ' active' : '') +
+                (isEmptyCampus ? ' is-empty-campus' : '');
+              var subText = disabled
+                ? (d.isLocked ? 'Đã khóa' : 'Đã qua')
+                : (cp.stats.totalCount === 0 ? '⚠ Trống' : cp.stats.totalCount + ' người');
+              html += '<button type="button" class="' + btnCls + '" data-slot-campus="' + cp.code + '" data-slot-key="' + escapeHtml(slotKey) + '"' +
+                ' aria-pressed="' + (isActive ? 'true' : 'false') + '"' + (disabled ? ' disabled' : '') + '>' +
+                '<span class="campus-pick-code">' + (isActive ? '✓ ' : '') + cp.code + '</span>' +
+                '<span class="campus-pick-sub">' + escapeHtml(subText) + '</span>' +
+                '</button>';
+            }
+            html += '</div>';
+            html += '</div>';
           }
 
           html += '</div></div>';
@@ -2849,10 +3293,10 @@
 
         var shifts = Object.keys(state.selectedShifts).map(function (k) {
           var parts = k.split('|');
-          return { date: parts[0], shiftCode: parts[1] };
+          return { date: parts[0], shiftCode: parts[1], coSo: state.selectedShifts[k] };
         });
         if (shifts.length === 0) {
-          setInlineAlert('regInlineAlert', 'Vui lòng tích chọn ít nhất 1 ca trực.');
+          setInlineAlert('regInlineAlert', 'Vui lòng chọn ít nhất 1 ca trực kèm cơ sở (CS1 hoặc CS3).');
           return;
         }
 
@@ -2960,6 +3404,7 @@
           var roleBadge = item.doiTuong === 'CTV'
             ? '<span class="badge badge-ctv">CTV</span>'
             : '<span class="badge badge-tv">TV</span>';
+          var campusBadge = item.coSo ? buildCampusBadgeHtml(item.coSo) : '';
           var weekBadge = (state.cancelLookupMeta.allWeeks || (item.weekKey && item.weekKey !== state.weekKey)) && item.weekRangeLabel
             ? '<span class="badge" style="background:#f1f5f9;color:var(--text-secondary);border-color:var(--border);">Tuần ' + escapeHtml(item.weekRangeLabel) + '</span>'
             : '';
@@ -2975,7 +3420,7 @@
           html += '<div class="result-item">';
           html += '<div>';
           html += '<div style="font-weight:700;">' + escapeHtml(item.dayLabel) + ' (' + escapeHtml(item.ddMm) + ') — ' + escapeHtml(item.shiftLabel) + ' <span class="shift-time">' + escapeHtml(item.timeRange) + '</span></div>';
-          html += '<div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + roleBadge + '<span>' + escapeHtml(item.hoTen) + '</span>' + weekBadge + '</div>';
+          html += '<div style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + roleBadge + campusBadge + '<span>' + escapeHtml(item.hoTen) + '</span>' + weekBadge + '</div>';
           if (item.ghiChu) {
             html += '<div class="person-note">📝 ' + escapeHtml(item.ghiChu) + '</div>';
           }
@@ -2996,7 +3441,8 @@
         }
         if (!item) return;
 
-        var desc = item.dayLabel + ' (' + item.ddMm + ') — ' + item.shiftLabel + ' (' + item.timeRange + ')';
+        var desc = item.dayLabel + ' (' + item.ddMm + ') — ' + item.shiftLabel + ' (' + item.timeRange + ')' +
+          (item.coSo ? ' · ' + item.coSo : '');
         openConfirmModal({
           title: 'Xác nhận hủy ca trực',
           bodyHtml: 'Bạn có chắc chắn muốn hủy ca trực:<br><strong>' + escapeHtml(desc) + '</strong><br>của <strong>' + escapeHtml(item.hoTen) + '</strong>?',
@@ -3454,9 +3900,12 @@
         var w = state.adminWeekData;
         if (!w) return;
 
+        var cs1Sum = getSummaryByCampus(w, 'CS1');
+        var cs3Sum = getSummaryByCampus(w, 'CS3');
         $('adminWeekRangeLabel').textContent = w.weekRangeLabel;
         $('adminWeekCountHint').textContent =
-          'Tổng ' + w.summary.totalRegistrations + ' lượt đăng ký (CTV: ' + w.summary.totalCtvSlots + ', TV: ' + w.summary.totalTvSlots + ') · ' +
+          'Tổng ' + w.summary.totalRegistrations + ' lượt (CTV: ' + w.summary.totalCtvSlots + ', TV: ' + w.summary.totalTvSlots +
+          ' · CS1: ' + cs1Sum.totalRegistrations + ', CS3: ' + cs3Sum.totalRegistrations + ') · ' +
           (w.isLocked ? 'Trạng thái: ĐÃ KHÓA' : 'Trạng thái: Đang mở');
 
         var lockBtn = $('btnToggleWeekLock');
@@ -3470,9 +3919,11 @@
 
         var q = normalizeSearchText(state.adminRegSearch);
         var list = (w.registrations || []).filter(function (r) {
+          if (state.adminRegCampusFilter !== 'ALL' && (r.coSo || '') !== state.adminRegCampusFilter) return false;
           if (!q) return true;
           return normalizeSearchText(r.hoTen).indexOf(q) !== -1 ||
-                 String(r.soDienThoai || '').indexOf(q) !== -1;
+                 String(r.soDienThoai || '').indexOf(q) !== -1 ||
+                 normalizeSearchText(r.coSo || '').indexOf(q) !== -1;
         });
 
         var container = $('adminRegsContainer');
@@ -3482,7 +3933,7 @@
         }
 
         var desktopHtml = '<div class="admin-desktop-only"><div class="data-table-wrap"><table class="data-table"><thead><tr>' +
-          '<th>Ngày / Ca</th><th>Họ tên</th><th>Đối tượng</th><th>Số điện thoại</th><th>Ghi chú</th><th>Thao tác</th>' +
+          '<th>Ngày / Ca</th><th>Cơ sở</th><th>Họ tên</th><th>Đối tượng</th><th>Số điện thoại</th><th>Ghi chú</th><th>Thao tác</th>' +
           '</tr></thead><tbody>';
 
         var mobileHtml = '<div class="admin-mobile-only"><div class="admin-card-list">';
@@ -3492,9 +3943,11 @@
           var badge = r.doiTuong === 'CTV'
             ? '<span class="badge badge-ctv">CTV</span>'
             : '<span class="badge badge-tv">TV</span>';
+          var campusBadge = buildCampusBadgeHtml(r.coSo);
 
           desktopHtml += '<tr>';
           desktopHtml += '<td><strong>' + escapeHtml(r.dayLabel) + ' (' + escapeHtml(r.ddMm) + ')</strong><div class="shift-time">' + escapeHtml(r.shiftLabel) + ' ' + escapeHtml(r.timeRange) + '</div></td>';
+          desktopHtml += '<td>' + campusBadge + '</td>';
           desktopHtml += '<td><strong>' + escapeHtml(r.hoTen) + '</strong><div class="shift-time">' + escapeHtml(r.thoiGianDangKy || '') + '</div></td>';
           desktopHtml += '<td>' + badge + '</td>';
           desktopHtml += '<td class="mono">' + escapeHtml(r.soDienThoai || '—') + '</td>';
@@ -3506,7 +3959,7 @@
           desktopHtml += '</tr>';
 
           mobileHtml += '<div class="admin-item-card">';
-          mobileHtml += '<div class="admin-item-head"><div><strong>' + escapeHtml(r.hoTen) + '</strong>' + (r.soDienThoai ? ' <span class="mono" style="color:var(--text-secondary);">· ' + escapeHtml(r.soDienThoai) + '</span>' : '') + '</div>' + badge + '</div>';
+          mobileHtml += '<div class="admin-item-head"><div><strong>' + escapeHtml(r.hoTen) + '</strong>' + (r.soDienThoai ? ' <span class="mono" style="color:var(--text-secondary);">· ' + escapeHtml(r.soDienThoai) + '</span>' : '') + '</div><div style="display:flex;gap:4px;flex-wrap:wrap;">' + campusBadge + badge + '</div></div>';
           mobileHtml += '<div style="font-size:13px;color:var(--text-secondary);">📅 ' + escapeHtml(r.dayLabel) + ' (' + escapeHtml(r.ddMm) + ') · <strong>' + escapeHtml(r.shiftLabel) + '</strong> (' + escapeHtml(r.timeRange) + ')</div>';
           if (r.ghiChu) mobileHtml += '<div class="person-note">📝 ' + escapeHtml(r.ghiChu) + '</div>';
           mobileHtml += '<div class="admin-item-actions">' +
@@ -3652,6 +4105,7 @@
         $('editRegId').value = found.id;
         $('editRegHoTen').value = found.hoTen;
         $('editRegDoiTuong').value = found.doiTuong;
+        $('editRegCoSo').value = found.coSo || '';
         $('editRegSoDienThoai').value = found.soDienThoai;
         $('editRegDate').value = found.date;
         $('editRegShift').value = found.shiftCode;
@@ -3668,6 +4122,13 @@
       function handleEditRegSubmit(ev) {
         ev.preventDefault();
         setInlineAlert('editRegAlert', '');
+
+        var coSo = $('editRegCoSo').value;
+        if (coSo !== 'CS1' && coSo !== 'CS3') {
+          setInlineAlert('editRegAlert', 'Vui lòng chọn cơ sở trực (CS1 hoặc CS3).');
+          $('editRegCoSo').focus();
+          return;
+        }
 
         var soDienThoai = normalizePhoneInput($('editRegSoDienThoai').value);
         if (!soDienThoai) {
@@ -3688,6 +4149,7 @@
           id: $('editRegId').value,
           hoTen: $('editRegHoTen').value.trim(),
           doiTuong: $('editRegDoiTuong').value,
+          coSo: coSo,
           soDienThoai: soDienThoai,
           date: $('editRegDate').value,
           shiftCode: $('editRegShift').value,
@@ -3723,7 +4185,8 @@
 
         openConfirmModal({
           title: 'Xóa lượt đăng ký?',
-          bodyHtml: 'Xóa đăng ký của <strong>' + escapeHtml(found.hoTen) + '</strong> (' + escapeHtml(found.doiTuong) + ') ở ca <strong>' +
+          bodyHtml: 'Xóa đăng ký của <strong>' + escapeHtml(found.hoTen) + '</strong> (' + escapeHtml(found.doiTuong) +
+            (found.coSo ? ' · ' + escapeHtml(found.coSo) : '') + ') ở ca <strong>' +
             escapeHtml(found.dayLabel + ' (' + found.ddMm + ') - ' + found.shiftLabel) + '</strong>?',
           confirmText: 'Xóa đăng ký',
           confirmClass: 'btn-danger',
@@ -4003,6 +4466,42 @@
             return;
           }
 
+          var campusViewBtn = ev.target.closest('[data-campus-view]');
+          if (campusViewBtn) {
+            state.campusView = campusViewBtn.getAttribute('data-campus-view');
+            var cvBtns = document.querySelectorAll('[data-campus-view]');
+            for (var cv = 0; cv < cvBtns.length; cv++) {
+              cvBtns[cv].classList.toggle('active', cvBtns[cv] === campusViewBtn);
+            }
+            renderWeekChrome();
+            renderSchedule();
+            return;
+          }
+
+          var slotCampusBtn = ev.target.closest('[data-slot-campus]');
+          if (slotCampusBtn && !slotCampusBtn.disabled) {
+            var sKey = slotCampusBtn.getAttribute('data-slot-key');
+            var sCampus = slotCampusBtn.getAttribute('data-slot-campus');
+            if (state.selectedShifts[sKey] === sCampus) {
+              delete state.selectedShifts[sKey];
+            } else {
+              state.selectedShifts[sKey] = sCampus;
+            }
+            renderShiftPicker();
+            return;
+          }
+
+          var adminCampusBtn = ev.target.closest('[data-admin-campus-filter]');
+          if (adminCampusBtn) {
+            state.adminRegCampusFilter = adminCampusBtn.getAttribute('data-admin-campus-filter');
+            var acBtns = document.querySelectorAll('[data-admin-campus-filter]');
+            for (var ac = 0; ac < acBtns.length; ac++) {
+              acBtns[ac].classList.toggle('active', acBtns[ac] === adminCampusBtn);
+            }
+            renderAdminRegistrations();
+            return;
+          }
+
           var roleFilterBtn = ev.target.closest('[data-role-filter]');
           if (roleFilterBtn) {
             state.roleFilter = roleFilterBtn.getAttribute('data-role-filter');
@@ -4038,7 +4537,8 @@
           var pickSlotBtn = ev.target.closest('[data-pick-slot]');
           if (pickSlotBtn) {
             var slotKey = pickSlotBtn.getAttribute('data-pick-slot');
-            state.selectedShifts[slotKey] = true;
+            var pickCampus = pickSlotBtn.getAttribute('data-pick-campus') || 'CS1';
+            state.selectedShifts[slotKey] = pickCampus;
             renderShiftPicker();
             switchTab('register');
             return;
@@ -4104,11 +4604,6 @@
             updateRoleCardStyles('regDoiTuong', 'roleCardCTV', 'roleCardTV');
           } else if (target.name === 'memDoiTuong') {
             updateRoleCardStyles('memDoiTuong', 'memRoleCardCTV', 'memRoleCardTV');
-          } else if (target.hasAttribute('data-slot-checkbox')) {
-            var key = target.getAttribute('data-slot-checkbox');
-            if (target.checked) state.selectedShifts[key] = true;
-            else delete state.selectedShifts[key];
-            renderShiftPicker();
           }
         });
 
